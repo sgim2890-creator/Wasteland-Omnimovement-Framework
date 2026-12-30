@@ -38,7 +38,7 @@ CAMERA_PAGES = range(15, 28)
 SHARE_SOURCE = SOURCE.with_name("WOFShare.psc")
 SHARE_PEX = PEX.with_name("WOFShare.pex")
 SHARE_SCHEMA = ROOT / "config/share8.json"
-RELEASE = "1.0.0 E8.0"
+RELEASE = "1.0.1 E8.0"
 AUTHOR = (
     "WOF 제작자 rtg가 실제 게임 플레이와 반복적인 테스트를 통해 직접 조정한 설정입니다.\n\n"
     "이동 속도, 신체 관성, 슬라이딩, 카메라 위치 및 사격 연출을 포함한 제작자의 전체 게임플레이 설정을 적용합니다.\n\n"

@@ -1,0 +1,30 @@
+{
+  "entries": [
+    {
+      "animationReplacements": [
+        {
+          "replace": "WPNJumpInPlaceFall",
+          "with": "Actors/Character/Animations/ZKFluidMovement/Slide.hkx",
+          "when": {
+            "actorGraph": {
+              "player": {
+                "thirdPerson": true
+              }
+            },
+            "isJumping": false,
+            "isSwimming": false,
+            "graphVariables": [
+              {
+                "name": "bWOF5SlideActive",
+                "type": "bool",
+                "isTrue": true
+              }
+            ]
+          },
+          "recheckWhilePlaying": true,
+          "blendSeconds": 0.04
+        }
+      ]
+    }
+  ]
+}

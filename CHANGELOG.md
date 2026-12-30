@@ -1,4 +1,12 @@
-﻿# 변경 이력 / Changelog
+# 변경 이력 / Changelog
+
+## 1.0.1 HF2
+
+- Generate two local graphs after plugin loading. Restart MO2 once. HF2 uses the standard MO2 file priority.
+- 플러그인 로드 후 호환 그래프 두 개를 자동 생성합니다. MO2 재시작 후 검증된 파일을 재사용합니다. 게임플레이 설정은 유지합니다.
+
+
+
 
 ## 1.0.0 · E8
 

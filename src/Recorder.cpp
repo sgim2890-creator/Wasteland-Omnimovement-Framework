@@ -578,7 +578,7 @@ void Recorder::drain(bool force){
         char stamp[32],written[32],form[16];eventStamp(s.capturedAt,stamp);eventStamp(r.writtenAt,written);
         sprintf_s(form,"%08X",s.form);
         Line row;
-        row.fields(session,"1.0.0.1",stamp,s.time*1000,s.frame,e.epoch,e.segment,
+        row.fields(session,"1.0.1.0",stamp,s.time*1000,s.frame,e.epoch,e.segment,
                    s.camera==8?"3P":s.camera==0?"1P":"Other",s.ground,s.weapon,form,s.gun,
                    labels[s.move.dir],labels[e.previous],s.sprint,s.vanilla,s.run,s.buttons,
                    stops[int(s.stop)],s.guard,s.external!=Yield::none||s.stop==Stop::external,
@@ -1170,7 +1170,7 @@ void Recorder::sample(const Snapshot& s, const Decision& d, const Result& r, uns
             if(cfg.enabled&&cfg.speed.enabled&&cfg.speed.preset!=0)
                 sprintf_s(target,"%.0f",cfg.speed.target[5]);
             if(std::isfinite(s.clock.scale))sprintf_s(scale,"%.3f",s.clock.scale);
-            sprintf_s(msg,"WOF 1.0.0.1 r%u %s %s | Sprint %s | Tactical %s | 8-way %d Pose %d AP %d | MCM %d ZK %d Time %s",
+            sprintf_s(msg,"WOF 1.0.1.0 r%u %s %s | Sprint %s | Tactical %s | 8-way %d Pose %d AP %d | MCM %d ZK %d Time %s",
                 s.revision,s.settingsEnabled?"ON":"OFF",movementNames[s.movementPreset],target,
                 cfg.tactical.enabled?"ON":"OFF",cfg.omnidirectional,cfg.poseMaster,cfg.apEnabled,
                 cfg.mcm,s.zk&&cfg.zkGate,scale);
@@ -1216,7 +1216,7 @@ void Recorder::sample(const Snapshot& s, const Decision& d, const Result& r, uns
                    ratio,s.ap,s.ground,s.weapon,animation,s.zk,s.external != Yield::none||s.stop==Stop::external,
                    stops[int(s.stop)],names[int(cfg.mode)],why,level,cfg.interval,segment);
         row.fields(r.virt && r.applied,s.vanilla || (r.virt && r.applied) || (e2&&r.applied&&s.sprint),r.before,
-                   d.target,appliedSpeed,cfg.experiment,s.gun,form,stamp,"1.0.0.1","1.11.240.0",s.camera,
+                   d.target,appliedSpeed,cfg.experiment,s.gun,form,stamp,"1.0.1.0","1.11.240.0",s.camera,
                    s.flags,s.actions,s.threshold,s.charge,s.debit,s.requested,yields[int(s.external)],
                    r.gate,zkPass,s.cap,s.dt,s.run,s.toggled,r.seen,linked && priorApplied,d.blend,
                    r.seen?r.local:nanf32,"thirdPersonQuat",s.graphSprint,s.graphPosture,

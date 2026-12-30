@@ -7,7 +7,7 @@ GROUPS=['','movement','inertia','sliding','bodyMotion','cameraComposition','came
 FIELDS=json.loads((ROOT/'config/share8.json').read_text(encoding='utf-8'))
 DESC="A complete gameplay preset personally tuned by rtg, the creator of WOF, through extensive in-game testing.\n\nIncludes movement, procedural body motion, sliding, camera composition and gunplay feedback.\n\nRecommended if you are unsure which settings to use."
 def generate():
-    result=dict(schemaVersion=1,modVersion="1.0.0",presetName="Author's Preset",author="rtg",description=DESC)
+    result=dict(schemaVersion=1,modVersion="1.0.1",presetName="Author's Preset",author="rtg",description=DESC)
     lines=[]
     seen=set()
     for f in FIELDS:

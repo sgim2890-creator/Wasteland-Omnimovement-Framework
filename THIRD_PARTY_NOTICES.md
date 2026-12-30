@@ -1,4 +1,4 @@
-# WOF 1.0.0 • Third-party notices / 외부 구성요소 고지
+# WOF 1.0.1 HF2 • Third-party notices / 외부 구성요소 고지
 
 ## Included and adapted work / 포함 및 변형 사용
 
@@ -13,9 +13,9 @@ Keep this notice and the complete original texts in `THIRD_PARTY_LICENSES` at th
 
 [Fallout 4 Script Extender](https://f4se.silverlock.org/) 0.7.9 by Ian Patterson, Stephen Abel and Brendan Borthwick is installed separately. The preset bridge uses F4SE's Papyrus interface. `tools/ShareVM.cmake` compiles local SDK implementation units for Papyrus values, interfaces, game types, GameAPI and relocation, plus selected portions of PapyrusArgs and PapyrusVM. The resulting binary incorporates SDK implementation code. The SDK source tree, generated excerpts, extender DLL and loader are excluded from the archives.
 
-Caprica compiles WOF's Papyrus scripts against locally supplied MCM declarations and Fallout 4 script flags. Obtain Mod Configuration Menu, Address Library, Modern Weapon Behavior and ZK's Fluid Movement separately. Keep the compiler, original scripts, game resources and external plugin binaries out of WOF packages. WOFGrapher is source-only. The two behavior files and the MWB rule it generates are local-use outputs. Keep recordings, extracted frames and animation assets out of public packages.
+Caprica compiles WOF's Papyrus scripts against locally supplied MCM declarations and Fallout 4 script flags. Obtain Mod Configuration Menu, Address Library, Modern Weapon Behavior and ZK's Fluid Movement separately. Keep the compiler, original scripts, game resources and external plugin binaries out of WOF packages. HF2 ships WOF's rule. Both locally generated behavior files are for personal use only. Keep recordings, extracted frames and animation assets out of public packages.
 
-F4SE 0.7.9는 별도로 설치합니다. 프리셋 연동 DLL은 위 SDK 구현 일부를 로컬 빌드 중 컴파일해 포함합니다. SDK 소스 트리, 빌드 중 생성한 발췌 파일, 확장기 DLL과 로더는 배포본에 포함하지 않습니다. Caprica는 MCM 선언과 게임 스크립트 플래그를 참조해 WOF 스크립트를 컴파일합니다. 컴파일러, 외부 모드와 원본 스크립트는 별도로 확보합니다. WOFGrapher에는 생성 도구 소스만 포함합니다. 생성한 그래프와 규칙은 개인용입니다. 녹화 영상과 추출 프레임, 원본 및 가공 애니메이션은 배포 대상에서 제외합니다.
+F4SE 0.7.9는 별도로 설치합니다. 프리셋 연동 DLL은 위 SDK 구현 일부를 로컬 빌드 중 컴파일해 포함합니다. SDK 소스 트리, 빌드 중 생성한 발췌 파일, 확장기 DLL과 로더는 배포본에 포함하지 않습니다. Caprica는 MCM 선언과 게임 스크립트 플래그를 참조해 WOF 스크립트를 컴파일합니다. 컴파일러, 외부 모드와 원본 스크립트는 별도로 확보합니다. WOF의 규칙은 본체에 포함합니다. 생성한 두 그래프는 개인용입니다. 녹화 영상과 추출 프레임, 원본 및 가공 애니메이션은 배포 대상에서 제외합니다.
 
 ## Technical references / 기술 비교 자료
 

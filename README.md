@@ -1,17 +1,21 @@
-> Distribution is temporarily suspended pending permission clarification with the MWB author. Source code remains publicly available for transparency and technical review.
->
-> MWB 제작자와의 허가 조건 확인을 위해 배포를 일시 중단했습니다. 투명성과 기술적 검토를 위해 소스코드는 공개 상태로 유지합니다.
-
 # Wasteland Omnimovement Framework
-[한국어 안내](README_KO.md) · [MCM](MCM_GUIDE.md)
+[한국어 안내](README_KO.md) · [Installation](INSTALL.md) · [MCM](MCM_GUIDE.md)
 
 **WOF by rtg** brings eight-direction sprinting, sliding and a responsive shoulder camera to third-person Fallout 4. Sprint sideways or backwards while looking ahead. Enter a slide, turn your view and aim, fire or reload while momentum carries you along the original heading.
 
-### Existing installations
+### Install or update with MO2
 
-Installer downloads are temporarily unavailable. The following guidance is for existing installations.
+1. Use **Fallout 4 Steam 1.11.240.0 x64**, **F4SE 0.7.9**, Address Library with `version-1-11-240-0.bin`, and the matching Mod Configuration Menu. Install **Modern Weapon Behavior 3.1.0** and **ZK's Fluid Movement 1.4.0** with their own requirements. Keep their original files intact.
+2. Back up your profile and MCM settings. Disable older WOF, Local Graph and translation entries. Install the [English main ZIP](https://github.com/sgim2890-creator/Wasteland-Omnimovement-Framework/releases/download/v1.0.1-hf2/WOF-1.0.1-HF2-EN.zip) as a separate mod and let WOF win conflicts with MWB. For Korean, install the [Korean MCM patch](https://github.com/sgim2890-creator/Wasteland-Omnimovement-Framework/releases/download/v1.0.1-hf2/WOF-1.0.1-HF2-KO.zip) last.
+3. Launch F4SE from MO2. HF2 generates two compatibility graphs in its own mod folder. When the Korean dialog says **WOF 그래프 생성 완료**, exit before loading a save, restart MO2, then launch F4SE again. HF2 reuses the verified files. Never redistribute the generated graphs.
 
-Open WOF in MCM. **Author's Preset** is the starting point for new installs. Save existing settings before switching. [Share a JSON preset](PRESET_GUIDE.md) or load just one of nine categories.
+### Controls and presets
+
+In on-foot third person, move with **WASD**, hold **Shift** to sprint and tap **C** while sprinting on level ground with enough AP. Use your normal aim, fire and reload controls during the slide.
+
+Fresh installs use rtg's **Author's Preset**. Existing settings can override it. In MCM → WOF - Omnimovement, save your settings to an empty slot on page 01 before selecting **Author's Preset**. Use **Export current settings** to share one [preset JSON](PRESET_GUIDE.md).
+
+If the dialog repeats or sliding is unavailable, check the [installation guide](INSTALL.md) and [file priorities](COMPATIBILITY.md) before loading a save.
 
 ### What changes
 

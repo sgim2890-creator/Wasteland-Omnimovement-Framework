@@ -1,4 +1,4 @@
-# WOF 1.0.0 · Presets
+# WOF 1.0.1 HF2 · Presets
 
 ## 한국어
 

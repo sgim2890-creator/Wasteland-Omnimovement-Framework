@@ -1,5 +1,6 @@
 #include "Runtime.h"
 #include "Share8.h"
+#include "Graph101.h"
 #include "ExternalCamera8.h"
 #define WOF_PLUGIN_BUILD
 #include "../include/WOF_RC1.h"
@@ -2261,6 +2262,14 @@ void message(Message* msg){
         hookStatus(input,filter,table);
     switch(msg->type){
     case 1: // PostPostLoad
+        if(cfg.diagonalPose){
+            static std::atomic_bool attempted{};
+            if(!attempted.exchange(true)){
+                unsigned built{};
+                bool ok=graph101::start(built);
+                recorder.log("HF2 graph ok=%d generated=%u visible=%d",int(ok),built,int(lowerReady));
+            }
+        }
         recorder.log("E71Install result=%s preset=%d strength=%d aspect=%.4f",camera7::install(),
             cfg.cam7.preset,cfg.cam7.percent(),screenAspect);
         if(ownsEvents(cfg.animation))cacheAnimationProvider();
@@ -2300,7 +2309,7 @@ struct Version {
 static_assert(sizeof(Version)==1116);
 extern "C" {
 __declspec(dllexport) Version F4SEPlugin_Version{
-    1,0x01000001,"WastelandOmnimovement","rtg",4,0,{gameVersion},hostVersion,{},{}};
+    1,0x01000102,"WastelandOmnimovement","rtg",4,0,{gameVersion},hostVersion,{},{}};
 __declspec(dllexport) bool F4SEPlugin_Load(const Host* h){
     if(!h||installed.exchange(true))return false;
     wchar_t ini[MAX_PATH]{};
@@ -2332,7 +2341,7 @@ __declspec(dllexport) bool F4SEPlugin_Load(const Host* h){
     recorder.log("E47 unifiedSpeed=%d clock=gameSeconds walk=%.1f crouch=%.1f ads=%.1f run=%.1f sprint=%.1f tacticalGoal=%.1f tactical=%d calibration=%d adaptive=%d",
         unifiedSpeed(cfg),cfg.speed.target[1],cfg.speed.target[2],cfg.speed.target[3],cfg.speed.target[4],
         cfg.speed.target[5],cfg.speed.target[6],cfg.tactical.enabled,cfg.speed.calibration,cfg.speed.calibration&&cfg.speed.adaptive);
-    recorder.log("WOF 1.0.0 E8.0 enabled=%d backendKeyRead=%d backend=%s backOnly=%d csv=%d interval=%d hud=%d experiment=%d zkGate=%d",
+    recorder.log("WOF 1.0.1 HF2 E8.0 enabled=%d backendKeyRead=%d backend=%s backOnly=%d csv=%d interval=%d hud=%d experiment=%d zkGate=%d",
         cfg.enabled,cfg.iniFound,names[int(cfg.mode)],cfg.backOnly,cfg.csv,cfg.interval,cfg.hud,cfg.experiment,cfg.zkGate);
     if(h->editor||h->runtime!=gameVersion||h->version!=hostVersion||!h->query||!h->handle){
         report("Unsupported runtime or F4SE");return false;

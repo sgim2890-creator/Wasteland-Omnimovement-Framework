@@ -55,7 +55,7 @@ struct Preset {
     }
     std::string dump()const{
         validate();
-        J j={{"schemaVersion",1},{"modVersion","1.0.0"},{"presetName",title},{"author",author},{"description",desc}};
+        J j={{"schemaVersion",1},{"modVersion","1.0.1"},{"presetName",title},{"author",author},{"description",desc}};
         for(size_t i=0;i<count;++i)if(known[i]){
             const auto& f=fields[i];
             j[groups[f.group]][f.key]=J::parse(number(values[i]));

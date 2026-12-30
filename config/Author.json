@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modVersion": "1.0.0",
+  "modVersion": "1.0.1",
   "presetName": "Author's Preset",
   "author": "rtg",
   "description": "A complete gameplay preset personally tuned by rtg, the creator of WOF, through extensive in-game testing.\n\nIncludes movement, procedural body motion, sliding, camera composition and gunplay feedback.\n\nRecommended if you are unsure which settings to use.",
