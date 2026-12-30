@@ -1,0 +1,33 @@
+WOF Personal Use License 1.0
+Copyright (c) 2026 rtg. All rights reserved.
+
+rtg grants you a non-exclusive, non-transferable license to download,
+inspect, build, install, run, back up and privately modify the original WOF
+code, documentation and binaries for personal, non-commercial use.
+
+Redistribution is prohibited without prior written permission from rtg.
+This includes publishing, uploading, mirroring, bundling in a mod pack,
+selling, or sharing any original or modified portion of WOF, source or
+binary, free or paid. Link to the official repository and releases instead.
+Retain all notices in personal copies.
+
+This restriction does not limit rights granted by applicable law or rights
+necessarily granted under GitHub's terms for public repositories, including
+viewing and forking on GitHub. It grants no additional redistribution rights.
+Third-party components remain under their respective licenses. Your own
+independently created preset data is yours to share. This does not authorize
+redistribution of WOF or any third-party assets.
+
+To the extent permitted by law, WOF is provided as is, without warranty.
+The author is not liable for loss or damage arising from use.
+
+한국어 안내
+rtg는 WOF 자체 코드, 문서와 바이너리의 개인적 비상업 용도 열람, 설치,
+실행, 백업, 빌드 및 비공개 수정을 허용합니다. 원본과 수정본의 전부 또는
+일부를 유상 또는 무상으로 재배포하려면 rtg의 사전 서면 허가가 필요합니다.
+재업로드, 미러, 모드팩 동봉과 판매도 해당합니다. 공식 링크를 공유하세요.
+법률 및 GitHub 공개 저장소 약관에 따른 열람과 플랫폼 내 포크 권리는
+유지됩니다. 외부 구성요소는 해당 라이선스를 따릅니다. 직접 만든 프리셋
+데이터는 공유할 수 있습니다. 개인 복사본에 고지를 유지하세요.
+법이 허용하는 범위에서 보증 없이 제공하며 사용으로 인한 손해에 책임을
+지지 않습니다.

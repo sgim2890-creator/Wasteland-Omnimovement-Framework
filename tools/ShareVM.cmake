@@ -1,0 +1,27 @@
+set(WOF_F4SE_SDK "$ENV{WOF_F4SE_SDK}" CACHE PATH "Extracted F4SE 0.7.9 sources")
+if(NOT EXISTS "${WOF_F4SE_SDK}/f4se/PapyrusVM.h")
+    message(FATAL_ERROR "Configure with -DWOF_F4SE_SDK=<F4SE 0.7.9 source directory>")
+endif()
+# Omit the extender's unrelated inventory and stack management subsystems.
+foreach(unit IN ITEMS PapyrusArgs PapyrusVM)
+    file(READ "${WOF_F4SE_SDK}/f4se/${unit}.cpp" source)
+    if(unit STREQUAL "PapyrusArgs")
+        set(stopAt "bool VMRefOrInventoryObj::GetExtraData(")
+    else()
+        set(stopAt "bool VirtualMachine::HasStack(")
+    endif()
+    string(FIND "${source}" "${stopAt}" split)
+    if(split LESS 1)
+        message(FATAL_ERROR "Unexpected F4SE SDK. Use the 0.7.9 sources.")
+    endif()
+    string(SUBSTRING "${source}" 0 ${split} part)
+    file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/RC${unit}.cpp" CONTENT "@part@" @ONLY)
+endforeach()
+add_library(WofPresetVM OBJECT src/ShareVM.cpp "${CMAKE_CURRENT_BINARY_DIR}/RCPapyrusArgs.cpp"
+    "${CMAKE_CURRENT_BINARY_DIR}/RCPapyrusVM.cpp" "${WOF_F4SE_SDK}/f4se/PapyrusValue.cpp"
+    "${WOF_F4SE_SDK}/f4se/PapyrusInterfaces.cpp" "${WOF_F4SE_SDK}/f4se/GameAPI.cpp"
+    "${WOF_F4SE_SDK}/f4se/GameTypes.cpp" "${WOF_F4SE_SDK}/f4se_common/Relocation.cpp")
+set_target_properties(WofPresetVM PROPERTIES CXX_STANDARD 17)
+target_include_directories(WofPresetVM PRIVATE "${WOF_F4SE_SDK}" "${WOF_F4SE_SDK}/f4se")
+target_compile_options(WofPresetVM PRIVATE "/FI${CMAKE_SOURCE_DIR}/src/SDKPrefix.h" /permissive /W0)
+target_link_libraries(WastelandOmnimovement PRIVATE WofPresetVM)

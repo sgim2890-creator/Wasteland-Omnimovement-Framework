@@ -1,0 +1,2498 @@
+[
+ {
+  "key": "iSprintControl",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bSpeed",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bOmni",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bAnimation",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bInertia",
+  "category": 2,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "iPreset",
+  "category": 1,
+  "min": 0,
+  "max": 3,
+  "author": 2,
+  "default": 2
+ },
+ {
+  "key": "iWalk",
+  "category": 1,
+  "min": 50,
+  "max": 250,
+  "author": 120,
+  "default": 120
+ },
+ {
+  "key": "iCrouch",
+  "category": 1,
+  "min": 50,
+  "max": 300,
+  "author": 160,
+  "default": 160
+ },
+ {
+  "key": "iADS",
+  "category": 1,
+  "min": 50,
+  "max": 350,
+  "author": 205,
+  "default": 205
+ },
+ {
+  "key": "iRun",
+  "category": 1,
+  "min": 150,
+  "max": 500,
+  "author": 350,
+  "default": 350
+ },
+ {
+  "key": "iSprint",
+  "category": 1,
+  "min": 300,
+  "max": 750,
+  "author": 525,
+  "default": 525
+ },
+ {
+  "key": "iTactical",
+  "category": 1,
+  "min": 350,
+  "max": 850,
+  "author": 635,
+  "default": 635
+ },
+ {
+  "key": "iDirectionMode",
+  "category": 1,
+  "min": 0,
+  "max": 2,
+  "author": 0,
+  "default": 0
+ },
+ {
+  "key": "iRearMode",
+  "category": 1,
+  "min": 0,
+  "max": 2,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bSmoothRear",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "fRearRun",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 0.8,
+  "default": 0.8
+ },
+ {
+  "key": "fRearRunDiagonal",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 0.9,
+  "default": 0.9
+ },
+ {
+  "key": "fRearSprint",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 0.8,
+  "default": 0.8
+ },
+ {
+  "key": "fRearSprintDiagonal",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 0.9,
+  "default": 0.9
+ },
+ {
+  "key": "fRearTactical",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 0.8,
+  "default": 0.8
+ },
+ {
+  "key": "fRearTacticalDiagonal",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 0.9,
+  "default": 0.9
+ },
+ {
+  "key": "fSideGait",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fForward",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fForwardLeft",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fForwardRight",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fLeft",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fRight",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fBackwardLeft",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fBackwardRight",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fBackward",
+  "category": 1,
+  "min": 0.5,
+  "max": 1.2,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "bTactical",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 0
+ },
+ {
+  "key": "iDoubleTapMs",
+  "category": 1,
+  "min": 100,
+  "max": 600,
+  "author": 300,
+  "default": 300
+ },
+ {
+  "key": "iAccelerationMs",
+  "category": 2,
+  "min": 0,
+  "max": 750,
+  "author": 120,
+  "default": 120
+ },
+ {
+  "key": "iDecelerationMs",
+  "category": 2,
+  "min": 0,
+  "max": 750,
+  "author": 150,
+  "default": 150
+ },
+ {
+  "key": "fRetention45",
+  "category": 2,
+  "min": 0.5,
+  "max": 1.0,
+  "author": 0.98,
+  "default": 0.98
+ },
+ {
+  "key": "fRetention90",
+  "category": 2,
+  "min": 0.5,
+  "max": 1.0,
+  "author": 0.92,
+  "default": 0.92
+ },
+ {
+  "key": "fRetention135",
+  "category": 2,
+  "min": 0.5,
+  "max": 1.0,
+  "author": 0.85,
+  "default": 0.85
+ },
+ {
+  "key": "fRetention180",
+  "category": 2,
+  "min": 0.5,
+  "max": 1.0,
+  "author": 0.78,
+  "default": 0.78
+ },
+ {
+  "key": "fTurnStrength",
+  "category": 2,
+  "min": 0.0,
+  "max": 1.0,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "iTacticalInMs",
+  "category": 2,
+  "min": 0,
+  "max": 750,
+  "author": 120,
+  "default": 120
+ },
+ {
+  "key": "iTacticalOutMs",
+  "category": 2,
+  "min": 0,
+  "max": 750,
+  "author": 150,
+  "default": 150
+ },
+ {
+  "key": "bPoseForward",
+  "category": 2,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bPoseFrontDiagonal",
+  "category": 2,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bPoseSide",
+  "category": 2,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bPoseRearDiagonal",
+  "category": 2,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bPoseBackward",
+  "category": 2,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bParentYaw",
+  "category": 2,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "fPoseStrength",
+  "category": 2,
+  "min": 0.0,
+  "max": 1.0,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "iPoseSmoothingMs",
+  "category": 2,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iForwardHandoffMs",
+  "category": 2,
+  "min": 0,
+  "max": 100,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "bAP",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "fNormalAP",
+  "category": 1,
+  "min": 0.25,
+  "max": 2.0,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fTacticalAP",
+  "category": 1,
+  "min": 1.0,
+  "max": 3.0,
+  "author": 1.8,
+  "default": 1.8
+ },
+ {
+  "key": "fDuration",
+  "category": 1,
+  "min": 0.5,
+  "max": 15.0,
+  "author": 4.0,
+  "default": 4.0
+ },
+ {
+  "key": "fCooldown",
+  "category": 1,
+  "min": 0.0,
+  "max": 30.0,
+  "author": 5.0,
+  "default": 5.0
+ },
+ {
+  "key": "iExhaustion",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 0,
+  "default": 0
+ },
+ {
+  "key": "bAutoResume",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "iSlidePreset",
+  "category": 3,
+  "min": 0,
+  "max": 4,
+  "author": 3,
+  "default": 2
+ },
+ {
+  "key": "iSlideBrake",
+  "category": 3,
+  "min": 50,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iSlideAPScale",
+  "category": 3,
+  "min": 0,
+  "max": 300,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "bSlideAutoTime",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 0,
+  "default": 0
+ },
+ {
+  "key": "bSlideScaleSprint",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bSlideScaleTactical",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "iSlideSteering",
+  "category": 3,
+  "min": 0,
+  "max": 2,
+  "author": 0,
+  "default": 0
+ },
+ {
+  "key": "bSlides",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "iSlideMode",
+  "category": 3,
+  "min": 0,
+  "max": 4,
+  "author": 4,
+  "default": 1
+ },
+ {
+  "key": "bSlideOmni",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "fSlideMinimum",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 0.35,
+  "default": 0.0
+ },
+ {
+  "key": "bSlidePoseSmoothing",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "iSlideEntryBlendMs",
+  "category": 3,
+  "min": 100,
+  "max": 500,
+  "author": 280,
+  "default": 280
+ },
+ {
+  "key": "iSlideAnticipationMs",
+  "category": 3,
+  "min": 0,
+  "max": 100,
+  "author": 70,
+  "default": 70
+ },
+ {
+  "key": "iSlideEntryCurve",
+  "category": 3,
+  "min": 0,
+  "max": 2,
+  "author": 2,
+  "default": 2
+ },
+ {
+  "key": "iSlideGlideMs",
+  "category": 3,
+  "min": 200,
+  "max": 2000,
+  "author": 950,
+  "default": 950
+ },
+ {
+  "key": "iTacSlideGlideMs",
+  "category": 3,
+  "min": 200,
+  "max": 2500,
+  "author": 1200,
+  "default": 1200
+ },
+ {
+  "key": "iSlideExitBlendMs",
+  "category": 3,
+  "min": 100,
+  "max": 500,
+  "author": 320,
+  "default": 320
+ },
+ {
+  "key": "bSlideHip",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bSlideADS",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bSlideReload",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 0,
+  "default": 0
+ },
+ {
+  "key": "bSlideCancel",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "fSlideCancelTime",
+  "category": 3,
+  "min": 0,
+  "max": 0.8,
+  "author": 0.2,
+  "default": 0.2
+ },
+ {
+  "key": "bSlideJump",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bSlideAgain",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bSlideResume",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "fSlideInitial",
+  "category": 3,
+  "min": 300,
+  "max": 850,
+  "author": 600.0,
+  "default": 600.0
+ },
+ {
+  "key": "fSlideInherit",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fSlideTargetMeters",
+  "category": 3,
+  "min": 2,
+  "max": 15,
+  "author": 7.5,
+  "default": 7.5
+ },
+ {
+  "key": "fSlideCooldown",
+  "category": 3,
+  "min": 0.2,
+  "max": 3,
+  "author": 0.4,
+  "default": 0.4
+ },
+ {
+  "key": "fSlideEnd",
+  "category": 3,
+  "min": 0,
+  "max": 200,
+  "author": 0.0,
+  "default": 0.0
+ },
+ {
+  "key": "fSlideLimit",
+  "category": 3,
+  "min": 0,
+  "max": 15,
+  "author": 15.0,
+  "default": 15.0
+ },
+ {
+  "key": "fSlideStrength",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 0.25,
+  "default": 0.25
+ },
+ {
+  "key": "bSlideTactical",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "fTacSlideInitial",
+  "category": 3,
+  "min": 350,
+  "max": 900,
+  "author": 720.0,
+  "default": 720.0
+ },
+ {
+  "key": "fTacSlideTargetMeters",
+  "category": 3,
+  "min": 3,
+  "max": 20,
+  "author": 9.0,
+  "default": 9.0
+ },
+ {
+  "key": "fTacSlideCooldown",
+  "category": 3,
+  "min": 0.2,
+  "max": 3,
+  "author": 0.7,
+  "default": 0.7
+ },
+ {
+  "key": "bSlideAP",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "fSlideCost",
+  "category": 3,
+  "min": 0,
+  "max": 80,
+  "author": 20.0,
+  "default": 20.0
+ },
+ {
+  "key": "fTacSlideCost",
+  "category": 3,
+  "min": 0,
+  "max": 80,
+  "author": 30.0,
+  "default": 30.0
+ },
+ {
+  "key": "bSlideAudio",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "fSlideMaster",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 0.65,
+  "default": 0.65
+ },
+ {
+  "key": "fSlideHit",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 0.8,
+  "default": 0.8
+ },
+ {
+  "key": "fSlideMoving",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 0.75,
+  "default": 0.75
+ },
+ {
+  "key": "fSlideGear",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 0.45,
+  "default": 0.45
+ },
+ {
+  "key": "fSlideExit",
+  "category": 3,
+  "min": 0,
+  "max": 1,
+  "author": 0.65,
+  "default": 0.65
+ },
+ {
+  "key": "iBodyMode63",
+  "category": 4,
+  "min": 0,
+  "max": 16,
+  "author": 16,
+  "default": 16
+ },
+ {
+  "key": "fStartGain",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fStopGain",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fSideGain",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fTurnGain",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fCurveGain",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fPhaseGain",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fFireRetain",
+  "category": 4,
+  "min": 0,
+  "max": 0.25,
+  "author": 0.05,
+  "default": 0.05
+ },
+ {
+  "key": "fReloadRetain",
+  "category": 4,
+  "min": 0,
+  "max": 0.25,
+  "author": 0.04,
+  "default": 0.04
+ },
+ {
+  "key": "fSlideBodyGain",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fTorsoLimit",
+  "category": 4,
+  "min": 1,
+  "max": 5.45,
+  "author": 5.45,
+  "default": 5.45
+ },
+ {
+  "key": "iPelvisHalfMs",
+  "category": 4,
+  "min": 25,
+  "max": 150,
+  "author": 45,
+  "default": 45
+ },
+ {
+  "key": "iSpine1HalfMs",
+  "category": 4,
+  "min": 25,
+  "max": 150,
+  "author": 60,
+  "default": 60
+ },
+ {
+  "key": "iSpine2HalfMs",
+  "category": 4,
+  "min": 25,
+  "max": 150,
+  "author": 80,
+  "default": 80
+ },
+ {
+  "key": "iLeftClavicleHalfMs",
+  "category": 4,
+  "min": 25,
+  "max": 150,
+  "author": 95,
+  "default": 95
+ },
+ {
+  "key": "iRightClavicleHalfMs",
+  "category": 4,
+  "min": 25,
+  "max": 150,
+  "author": 95,
+  "default": 95
+ },
+ {
+  "key": "iNeckHalfMs",
+  "category": 4,
+  "min": 25,
+  "max": 150,
+  "author": 55,
+  "default": 55
+ },
+ {
+  "key": "fPelvisGain",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fSpine1Gain",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fSpine2Gain",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fLeftClavicleGain",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fRightClavicleGain",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fNeckGain",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fBodyStrength",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "bAdvancedInertialization",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bAccelerationLean",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bDecelerationLean",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bDirectionalLean",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bTurnInertia",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bShoulderInertia",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bWeaponWeight",
+  "category": 9,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bHeadStabilization",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "fADSMotionStrength",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 0.08,
+  "default": 0.08
+ },
+ {
+  "key": "fSlideTransitionStrength",
+  "category": 4,
+  "min": 0,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fRecoveryStrength",
+  "category": 4,
+  "min": 0.25,
+  "max": 2,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "bLabBody",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bLabLive",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bLabIndependent",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 0,
+  "default": 0
+ },
+ {
+  "key": "bLabSync",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bLabPhase",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bLabActions",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "fLabTiming",
+  "category": 4,
+  "min": 0.5,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "fLabDamping",
+  "category": 4,
+  "min": 0.5,
+  "max": 1.5,
+  "author": 1.0,
+  "default": 1.0
+ },
+ {
+  "key": "iLabGlobal",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 430,
+  "default": 430
+ },
+ {
+  "key": "iLabPelvis",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 200,
+  "default": 200
+ },
+ {
+  "key": "iLabSpine1",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 200,
+  "default": 200
+ },
+ {
+  "key": "iLabSpine2",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 200,
+  "default": 200
+ },
+ {
+  "key": "iLabNeck",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 200,
+  "default": 200
+ },
+ {
+  "key": "iLabLeft",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 200,
+  "default": 200
+ },
+ {
+  "key": "iLabRight",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 200,
+  "default": 200
+ },
+ {
+  "key": "iGainWalk",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainRun",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainSprint",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainLaunch",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainStop",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainLateral",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainReverse",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainCircle",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainEntry",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainGlide",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainRise",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainADS",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainFire",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iGainReload",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "bLabCustom",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 0,
+  "default": 0
+ },
+ {
+  "key": "iLabApplied",
+  "category": 4,
+  "min": 0,
+  "max": 500,
+  "author": 430,
+  "default": 430
+ },
+ {
+  "key": "bSprintBuffer",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "iSprintBufferMs",
+  "category": 1,
+  "min": 0,
+  "max": 500,
+  "author": 150,
+  "default": 200
+ },
+ {
+  "key": "iTacticalBufferMs",
+  "category": 1,
+  "min": 0,
+  "max": 500,
+  "author": 150,
+  "default": 200
+ },
+ {
+  "key": "bSprintHoldRetry",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bSprintRapid",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bSprintAfterSlide",
+  "category": 1,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "bCam7Enable",
+  "category": 6,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "iCam7Preset",
+  "category": 6,
+  "min": 0,
+  "max": 10,
+  "author": 7,
+  "default": 7
+ },
+ {
+  "key": "iCam7Custom",
+  "category": 6,
+  "min": 0,
+  "max": 1000,
+  "author": 500,
+  "default": 500
+ },
+ {
+  "key": "iCam7Side",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Forward",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Accel",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Vertical",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Stop",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Turn",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Distance",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Bob",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 65,
+  "default": 65
+ },
+ {
+  "key": "iCam7SprintBob",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 85,
+  "default": 85
+ },
+ {
+  "key": "bCam7Slide",
+  "category": 6,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "iCam7Rise",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7ADS",
+  "category": 8,
+  "min": 80,
+  "max": 100,
+  "author": 90,
+  "default": 90
+ },
+ {
+  "key": "bCam7Weight",
+  "category": 9,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "iCam7WeightInfluence",
+  "category": 9,
+  "min": 0,
+  "max": 100,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7HorizontalMs",
+  "category": 6,
+  "min": 100,
+  "max": 600,
+  "author": 280,
+  "default": 280
+ },
+ {
+  "key": "iCam7VerticalMs",
+  "category": 6,
+  "min": 100,
+  "max": 600,
+  "author": 235,
+  "default": 235
+ },
+ {
+  "key": "iCam7DepthMs",
+  "category": 6,
+  "min": 100,
+  "max": 600,
+  "author": 300,
+  "default": 300
+ },
+ {
+  "key": "iCam7StopMs",
+  "category": 6,
+  "min": 100,
+  "max": 600,
+  "author": 220,
+  "default": 220
+ },
+ {
+  "key": "iCam7LimitX",
+  "category": 5,
+  "min": 0,
+  "max": 150,
+  "author": 118,
+  "default": 118
+ },
+ {
+  "key": "iCam7LimitY",
+  "category": 5,
+  "min": 0,
+  "max": 145,
+  "author": 112,
+  "default": 112
+ },
+ {
+  "key": "iCam7LimitZ",
+  "category": 5,
+  "min": 0,
+  "max": 70,
+  "author": 52,
+  "default": 52
+ },
+ {
+  "key": "bCam7AutoShoulder",
+  "category": 6,
+  "min": 0,
+  "max": 1,
+  "author": 0,
+  "default": 0
+ },
+ {
+  "key": "iCam7Composition",
+  "category": 5,
+  "min": 0,
+  "max": 8,
+  "author": 8,
+  "default": 8
+ },
+ {
+  "key": "iCam7ADSComposition",
+  "category": 8,
+  "min": 0,
+  "max": 3,
+  "author": 2,
+  "default": 2
+ },
+ {
+  "key": "iCam7CharScale",
+  "category": 5,
+  "min": 75,
+  "max": 125,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7ADSMin",
+  "category": 8,
+  "min": 45,
+  "max": 220,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7ADSZoom",
+  "category": 8,
+  "min": 80,
+  "max": 120,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7ADSIn",
+  "category": 8,
+  "min": 50,
+  "max": 600,
+  "author": 180,
+  "default": 180
+ },
+ {
+  "key": "iCam7ADSOut",
+  "category": 8,
+  "min": 50,
+  "max": 600,
+  "author": 240,
+  "default": 240
+ },
+ {
+  "key": "iCam7Shoulder",
+  "category": 5,
+  "min": 0,
+  "max": 2,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "iCam7BaseDistance",
+  "category": 5,
+  "min": 65,
+  "max": 140,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BaseHeight",
+  "category": 5,
+  "min": -25,
+  "max": 40,
+  "author": 8,
+  "default": 8
+ },
+ {
+  "key": "iCam7BaseSide",
+  "category": 5,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7IdleSide",
+  "category": 5,
+  "min": 0,
+  "max": 20,
+  "author": 8,
+  "default": 8
+ },
+ {
+  "key": "iCam7ReadySide",
+  "category": 5,
+  "min": 0,
+  "max": 20,
+  "author": 12,
+  "default": 12
+ },
+ {
+  "key": "iCam7RunSide",
+  "category": 5,
+  "min": 0,
+  "max": 20,
+  "author": 10,
+  "default": 10
+ },
+ {
+  "key": "iCam7SprintSide",
+  "category": 5,
+  "min": 0,
+  "max": 20,
+  "author": 9,
+  "default": 9
+ },
+ {
+  "key": "iCam7TacticalSide",
+  "category": 5,
+  "min": 0,
+  "max": 20,
+  "author": 8,
+  "default": 8
+ },
+ {
+  "key": "iCam7SlideSide",
+  "category": 5,
+  "min": 0,
+  "max": 20,
+  "author": 10,
+  "default": 10
+ },
+ {
+  "key": "iCam7ADSSide",
+  "category": 8,
+  "min": 0,
+  "max": 20,
+  "author": 16,
+  "default": 16
+ },
+ {
+  "key": "iCam7IdleDistance",
+  "category": 5,
+  "min": 65,
+  "max": 140,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7ReadyDistance",
+  "category": 5,
+  "min": 65,
+  "max": 140,
+  "author": 95,
+  "default": 95
+ },
+ {
+  "key": "iCam7RunDistance",
+  "category": 5,
+  "min": 65,
+  "max": 140,
+  "author": 105,
+  "default": 105
+ },
+ {
+  "key": "iCam7SprintDistance",
+  "category": 5,
+  "min": 65,
+  "max": 140,
+  "author": 115,
+  "default": 115
+ },
+ {
+  "key": "iCam7TacticalDistance",
+  "category": 5,
+  "min": 65,
+  "max": 140,
+  "author": 120,
+  "default": 120
+ },
+ {
+  "key": "iCam7SlideDistance",
+  "category": 5,
+  "min": 65,
+  "max": 140,
+  "author": 115,
+  "default": 115
+ },
+ {
+  "key": "iCam7ADSDistance",
+  "category": 8,
+  "min": 65,
+  "max": 115,
+  "author": 80,
+  "default": 80
+ },
+ {
+  "key": "iCam7ADSHeight",
+  "category": 8,
+  "min": -25,
+  "max": 35,
+  "author": 0,
+  "default": 0
+ },
+ {
+  "key": "iCam7WalkBob",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 55,
+  "default": 55
+ },
+ {
+  "key": "iCam7TacticalBob",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Period",
+  "category": 6,
+  "min": 60,
+  "max": 180,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Pelvis",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Landing",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Rebound",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Reload",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7SlideDrop",
+  "category": 6,
+  "min": 0,
+  "max": 55,
+  "author": 26,
+  "default": 26
+ },
+ {
+  "key": "iCam7SlideDelay",
+  "category": 6,
+  "min": 0,
+  "max": 250,
+  "author": 70,
+  "default": 70
+ },
+ {
+  "key": "iCam7SlideSideLag",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7SlideStability",
+  "category": 6,
+  "min": 0,
+  "max": 100,
+  "author": 65,
+  "default": 65
+ },
+ {
+  "key": "iCam7RiseDelay",
+  "category": 6,
+  "min": 0,
+  "max": 250,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7RiseBounce",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Model",
+  "category": 6,
+  "min": 0,
+  "max": 2,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "iCam7GainGeneral",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7GainPistol",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7GainSMG",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7GainRifle",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7GainShotgun",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7GainSniper",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7GainHeavy",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7Look74",
+  "category": 6,
+  "min": 0,
+  "max": 7,
+  "author": 1,
+  "default": 0
+ },
+ {
+  "key": "iCam7Breath",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7FootImpulse",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7MicroSide",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7MicroUp",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7ShotImpulse",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 200,
+  "default": 100
+ },
+ {
+  "key": "iCam7ADSMicro",
+  "category": 8,
+  "min": 0,
+  "max": 100,
+  "author": 100,
+  "default": 10
+ },
+ {
+  "key": "iCam7ImpactMs",
+  "category": 6,
+  "min": 50,
+  "max": 500,
+  "author": 150,
+  "default": 150
+ },
+ {
+  "key": "iCam7MassFrequency",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7MassDamping",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7MassLag",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7MassAccel",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7MassStop",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7MassTurn",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7MassFoot",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7MassRecovery",
+  "category": 9,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BonePreset",
+  "category": 6,
+  "min": 0,
+  "max": 5,
+  "author": 5,
+  "default": 0
+ },
+ {
+  "key": "iCam7BoneMode",
+  "category": 6,
+  "min": 0,
+  "max": 3,
+  "author": 3,
+  "default": 3
+ },
+ {
+  "key": "iCam7BoneGain",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BonePosPelvis",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneRotPelvis",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BonePosSpine1",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneRotSpine1",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BonePosSpine2",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneRotSpine2",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BonePosNeck",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneRotNeck",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BonePosLeft",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneRotLeft",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BonePosRight",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneRotRight",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneX",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneY",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneZ",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneRotate",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneRhythm",
+  "category": 6,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneADS",
+  "category": 6,
+  "min": 0,
+  "max": 100,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7BoneFilter",
+  "category": 6,
+  "min": 0,
+  "max": 100,
+  "author": 50,
+  "default": 50
+ },
+ {
+  "key": "iCam7BoneLimit",
+  "category": 6,
+  "min": 0,
+  "max": 80,
+  "author": 30,
+  "default": 30
+ },
+ {
+  "key": "iCam7BoneRoll",
+  "category": 6,
+  "min": 0,
+  "max": 15,
+  "author": 5,
+  "default": 5
+ },
+ {
+  "key": "bCam7GunEnable",
+  "category": 7,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ },
+ {
+  "key": "iCam7GunPreset",
+  "category": 7,
+  "min": 0,
+  "max": 7,
+  "author": 4,
+  "default": 5
+ },
+ {
+  "key": "iCam7GunOverride",
+  "category": 7,
+  "min": 0,
+  "max": 11,
+  "author": 0,
+  "default": 0
+ },
+ {
+  "key": "iCam7GunVertical",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 95,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunBack",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 160,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunSide",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 100,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunRoll",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 120,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunAbsorb",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 95,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunReturn",
+  "category": 7,
+  "min": 25,
+  "max": 200,
+  "author": 90,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunDown",
+  "category": 7,
+  "min": 0,
+  "max": 100,
+  "author": 0,
+  "default": 0
+ },
+ {
+  "key": "iCam7GunTail",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 120,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunADS",
+  "category": 7,
+  "min": 0,
+  "max": 100,
+  "author": 45,
+  "default": 80
+ },
+ {
+  "key": "iCam7GunBone",
+  "category": 7,
+  "min": 0,
+  "max": 100,
+  "author": 100,
+  "default": 20
+ },
+ {
+  "key": "iCam7GunReload",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 200,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunGeneral",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 130,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunPistol",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 120,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunSMG",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 125,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunAssault",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 140,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunShotgun",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 200,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunSniper",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 155,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunMG",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 130,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunHeavy",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 135,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunBattle",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 160,
+  "default": 100
+ },
+ {
+  "key": "iCam7GunEnergy",
+  "category": 7,
+  "min": 0,
+  "max": 200,
+  "author": 80,
+  "default": 100
+ },
+ {
+  "key": "bMotionTransitions",
+  "category": 4,
+  "min": 0,
+  "max": 1,
+  "author": 1,
+  "default": 1
+ }
+]

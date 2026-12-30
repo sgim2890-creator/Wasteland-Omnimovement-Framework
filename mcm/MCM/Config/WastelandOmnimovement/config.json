@@ -1,0 +1,6525 @@
+{
+  "modName": "WastelandOmnimovement",
+  "displayName": "WOF - Omnimovement",
+  "minMcmVersion": 2,
+  "pluginRequirements": [],
+  "content": [
+    {
+      "type": "section",
+      "text": "WOF   1.0.0 E8.0   ·   rtg"
+    },
+    {
+      "type": "button",
+      "text": "제작자 설정",
+      "action": {
+        "type": "CallGlobalFunction",
+        "script": "WOFSettings",
+        "function": "AuthorKO",
+        "params": []
+      },
+      "help": "WOF 제작자 rtg가 실제 게임 플레이와 반복적인 테스트를 통해 직접 조정한 설정입니다.\n\n이동 속도, 신체 관성, 슬라이딩, 카메라 위치 및 사격 연출을 포함한 제작자의 전체 게임플레이 설정을 적용합니다.\n\n어떤 설정을 선택해야 할지 모르겠다면 이 프리셋을 권장합니다."
+    },
+    {
+      "type": "button",
+      "text": "현재 설정 확인",
+      "action": {
+        "type": "CallGlobalFunction",
+        "script": "WOFSettings",
+        "function": "StatusKO",
+        "params": []
+      },
+      "help": "현재 메뉴 설정이 제작자 설정과 일치하는지 확인합니다."
+    },
+    {
+      "type": "button",
+      "text": "적용 전 설정 복원",
+      "action": {
+        "type": "CallGlobalFunction",
+        "script": "WOFSettings",
+        "function": "UndoKO",
+        "params": []
+      },
+      "help": "직전 프리셋을 적용하기 전에 사용한 설정을 복원합니다."
+    },
+    {
+      "type": "text",
+      "text": "01에서 저장 슬롯과 적용 항목을 선택한 뒤 저장하거나 불러오세요."
+    },
+    {
+      "type": "button",
+      "text": "저장 목록 새로고침",
+      "action": {
+        "type": "CallGlobalFunction",
+        "script": "WOFSettings",
+        "function": "ListKO",
+        "params": []
+      },
+      "help": "저장한 프리셋 이름과 빈 슬롯을 확인합니다."
+    },
+    {
+      "type": "button",
+      "text": "현재 설정 저장",
+      "action": {
+        "type": "CallGlobalFunction",
+        "script": "WOFSettings",
+        "function": "SaveKO",
+        "params": []
+      },
+      "help": "선택한 슬롯의 기존 내용을 교체합니다. 아래에서 이름을 지정할 수 있습니다."
+    },
+    {
+      "type": "button",
+      "text": "사용자 설정 불러오기",
+      "action": {
+        "type": "CallGlobalFunction",
+        "script": "WOFSettings",
+        "function": "LoadKO",
+        "params": []
+      },
+      "help": "선택한 슬롯에서 적용할 항목만 불러옵니다. 단축키와 진단 설정은 유지합니다."
+    },
+    {
+      "type": "section",
+      "text": "왼쪽 목록에서 선택"
+    },
+    {
+      "type": "text",
+      "text": "01 프리셋 관리·공유   02~08 이동   10 슬라이딩   11~13 신체 관성"
+    },
+    {
+      "type": "text",
+      "text": "15~25 카메라   26~27 사격   진단은 09, 14, 16, 21에서 확인하세요."
+    },
+    {
+      "type": "text",
+      "text": "메뉴를 닫으면 변경 사항이 적용됩니다. 재시작은 필요하지 않습니다."
+    }
+  ],
+  "pages": [
+    {
+      "pageDisplayName": "01. 프리셋 및 기본 설정",
+      "content": [
+        {
+          "type": "section",
+          "text": "WOF 1.0.0 E8.0 · rtg"
+        },
+        {
+          "type": "button",
+          "text": "제작자 설정",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "AuthorKO",
+            "params": []
+          },
+          "help": "WOF 제작자 rtg가 실제 게임 플레이와 반복적인 테스트를 통해 직접 조정한 설정입니다.\n\n이동 속도, 신체 관성, 슬라이딩, 카메라 위치 및 사격 연출을 포함한 제작자의 전체 게임플레이 설정을 적용합니다.\n\n어떤 설정을 선택해야 할지 모르겠다면 이 프리셋을 권장합니다."
+        },
+        {
+          "type": "button",
+          "text": "현재 설정 확인",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "StatusKO",
+            "params": []
+          },
+          "help": "현재 메뉴 설정이 제작자 설정과 일치하는지 확인합니다."
+        },
+        {
+          "type": "button",
+          "text": "적용 전 설정 복원",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "UndoKO",
+            "params": []
+          },
+          "help": "직전 프리셋을 적용하기 전에 사용한 설정을 복원합니다."
+        },
+        {
+          "type": "text",
+          "text": "설정 변경 후 메뉴를 닫으면 적용됩니다. 게임을 다시 시작할 필요가 없습니다."
+        },
+        {
+          "type": "section",
+          "text": "프리셋 관리"
+        },
+        {
+          "type": "slider",
+          "text": "사용자 슬롯",
+          "id": "iShareSlot8:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 10,
+            "step": 1
+          },
+          "help": "저장하거나 불러올 번호를 고릅니다. 번호만 바꾸면 현재 설정이 유지됩니다. 기본값 1. [1-10]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ClearDelete8",
+            "params": []
+          }
+        },
+        {
+          "type": "button",
+          "text": "저장 목록 새로고침",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ListKO",
+            "params": []
+          },
+          "help": "저장한 프리셋 이름과 빈 슬롯을 확인합니다."
+        },
+        {
+          "type": "button",
+          "text": "현재 설정 저장",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SaveKO",
+            "params": []
+          },
+          "help": "선택한 슬롯의 기존 내용을 교체합니다. 아래에서 이름을 지정할 수 있습니다."
+        },
+        {
+          "type": "dropdown",
+          "text": "적용할 항목",
+          "id": "iShareCategory8:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "전체",
+              "이동",
+              "이동 관성",
+              "슬라이딩",
+              "신체 관성",
+              "카메라 구도",
+              "카메라 연출",
+              "사격",
+              "조준",
+              "무기"
+            ]
+          },
+          "help": "아래 미리보기와 불러오기에만 적용합니다. 맨 위 제작자 설정은 전체를 적용합니다. 기본값 전체."
+        },
+        {
+          "type": "button",
+          "text": "사용자 설정 미리보기",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "PreviewUserKO",
+            "params": []
+          },
+          "help": "현재 값과 차이를 확인합니다. 설정은 바뀌지 않습니다."
+        },
+        {
+          "type": "button",
+          "text": "사용자 설정 불러오기",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LoadKO",
+            "params": []
+          },
+          "help": "선택한 슬롯에서 적용할 항목만 불러옵니다. 단축키와 진단 설정은 유지합니다."
+        },
+        {
+          "type": "button",
+          "text": "제작자 설정 미리보기",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "PreviewAuthorKO",
+            "params": []
+          },
+          "help": "선택한 항목에서 현재 설정과 제작자 설정의 차이를 확인합니다."
+        },
+        {
+          "type": "button",
+          "text": "제작자 설정 선택 적용",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "PartKO",
+            "params": []
+          },
+          "help": "선택한 항목만 제작자 설정으로 바꿉니다. 다른 항목은 유지합니다."
+        },
+        {
+          "type": "section",
+          "text": "프리셋 공유"
+        },
+        {
+          "type": "text",
+          "text": "아래 입력란은 선택 사항입니다. 이름과 설명은 공유 파일에도 표시됩니다."
+        },
+        {
+          "type": "text",
+          "text": "줄바꿈과 /, \\, :, <, > 문자는 사용할 수 없습니다."
+        },
+        {
+          "type": "textinput",
+          "text": "이름",
+          "id": "sShareTitle8:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "저장 또는 내보낼 이름입니다. 한글 32자, 영문 96자 이내로 입력하세요. 기본값 비어 있음."
+        },
+        {
+          "type": "textinput",
+          "text": "설명",
+          "id": "sShareDescription8:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "어떤 플레이에 맞춘 설정인지 적으세요. 한글 106자, 영문 320자 이내입니다. 기본값 비어 있음."
+        },
+        {
+          "type": "textinput",
+          "text": "작성자",
+          "id": "sShareAuthor8:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "공개할 별명을 입력하세요. 개인 정보는 적지 마세요. 최대 96바이트입니다. 기본값 비어 있음."
+        },
+        {
+          "type": "button",
+          "text": "현재 설정 내보내기",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ExportKO",
+            "params": []
+          },
+          "help": "공유용 JSON을 로컬에 저장합니다. 게임 밖으로 전송하지 않습니다."
+        },
+        {
+          "type": "button",
+          "text": "커뮤니티 목록 새로고침",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "CommunityKO",
+            "params": []
+          },
+          "help": "설치한 커뮤니티 파일의 목록과 번호를 확인한 후 번호를 고르세요."
+        },
+        {
+          "type": "slider",
+          "text": "커뮤니티 번호",
+          "id": "iShareCommunity8:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 10,
+            "step": 1
+          },
+          "help": "커뮤니티 목록에서 확인한 번호를 선택하세요. 기본값 1. [1-10]"
+        },
+        {
+          "type": "button",
+          "text": "커뮤니티 설정 미리보기",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "PreviewCommunityKO",
+            "params": []
+          },
+          "help": "적용 전 파일의 내용과 변경 범위를 확인합니다."
+        },
+        {
+          "type": "button",
+          "text": "커뮤니티 설정 적용",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ImportKO",
+            "params": []
+          },
+          "help": "번호에 해당하는 파일을 검증하고 위에서 선택한 항목만 적용합니다."
+        },
+        {
+          "type": "section",
+          "text": "슬롯 관리 및 복원"
+        },
+        {
+          "type": "button",
+          "text": "사용자 슬롯 복제",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "DuplicateKO",
+            "params": []
+          },
+          "help": "선택한 슬롯을 첫 번째 빈 슬롯으로 복사합니다."
+        },
+        {
+          "type": "slider",
+          "text": "삭제할 슬롯 번호 확인",
+          "id": "iShareDelete8:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 10,
+            "step": 1
+          },
+          "help": "선택한 사용자 슬롯과 같은 번호를 입력한 후 삭제를 누르세요. 0은 취소입니다. 기본값 0. [0-10]"
+        },
+        {
+          "type": "button",
+          "text": "선택한 사용자 슬롯 삭제",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "DeleteKO",
+            "params": []
+          },
+          "help": "두 번호가 일치하면 해당 슬롯을 삭제합니다. 현재 플레이 설정은 유지됩니다."
+        },
+        {
+          "type": "button",
+          "text": "이전 기본값 불러오기",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "OriginalKO",
+            "params": []
+          },
+          "help": "공유 대상인 플레이 설정을 제작자 조정 이전의 기본값으로 되돌립니다."
+        },
+        {
+          "type": "section",
+          "text": "기본 설정"
+        },
+        {
+          "type": "switcher",
+          "text": "WOF 사용",
+          "id": "bEnabled:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "끄면 진행 중인 WOF 자세를 정리하고 게임에 이동 제어를 돌려줍니다. 기본값 켜짐."
+        },
+        {
+          "type": "dropdown",
+          "text": "질주 제어 방식",
+          "id": "iSprintControl:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "LegacyForward",
+              "UnifiedGraph"
+            ]
+          },
+          "help": "전방도 가상 질주로 시험합니다. 모션 손실 시 LegacyForward로 되돌리세요. 기본값 UnifiedGraph."
+        },
+        {
+          "type": "dropdown",
+          "text": "이동 속도 프리셋",
+          "id": "iPreset:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "바닐라",
+              "라이트 콜옵",
+              "풀 콜옵",
+              "사용자 지정"
+            ]
+          },
+          "help": "기본 이동, 가벼운 전투, 빠른 전투 또는 직접 저장한 속도를 선택합니다. 기본값 풀 콜옵."
+        },
+        {
+          "type": "switcher",
+          "text": "이동 속도 제어",
+          "id": "bSpeed:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "FullWOFForward에서 상태별 속도를 적용합니다. 끄면 기존 이동 방식을 따릅니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "8방향 질주",
+          "id": "bOmni:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "전방 외 방향에서도 질주할 수 있습니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "질주 애니메이션",
+          "id": "bAnimation:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "사용 중인 무기의 질주 자세를 요청합니다. 관찰 전용 모드에서는 적용되지 않습니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "이동 관성",
+          "id": "bInertia:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "WOF 가감속과 방향 전환 효과를 적용합니다. 05에서 조절하세요. 기본값 켜짐."
+        },
+        {
+          "type": "section",
+          "text": "설정 적용"
+        },
+        {
+          "type": "text",
+          "text": "메뉴를 닫으면 안전한 시점에 변경 사항이 적용됩니다."
+        },
+        {
+          "type": "button",
+          "text": "설정 다시 불러오기",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reload",
+            "params": []
+          },
+          "help": "WOF가 INI와 저장된 MCM 설정을 다시 읽습니다."
+        },
+        {
+          "type": "button",
+          "text": "모든 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ResetAll",
+            "params": []
+          },
+          "help": "사용자 지정 속도를 포함해 모든 WOF 메뉴 값을 초기화합니다."
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset1",
+            "params": []
+          },
+          "help": "01 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "02. 이동 속도",
+      "content": [
+        {
+          "type": "section",
+          "text": "사용자 지정 · 게임 1초당 이동 단위"
+        },
+        {
+          "type": "text",
+          "text": "값을 바꾸면 사용자 지정으로 전환합니다. 다른 프리셋을 선택해도 이 값은 남습니다."
+        },
+        {
+          "type": "text",
+          "text": "걷기, 달리기, 질주, 전술 질주 순으로 더 높게 설정하세요."
+        },
+        {
+          "type": "slider",
+          "text": "걷기 (u/s)",
+          "id": "iWalk:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 50,
+            "max": 250,
+            "step": 5
+          },
+          "help": "걷기 모드에서 적용합니다. 기본값 120 u/s. [50-250]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "웅크리기 (u/s)",
+          "id": "iCrouch:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 50,
+            "max": 300,
+            "step": 5
+          },
+          "help": "앉아서 이동할 때 적용합니다. 기본값 160 u/s. [50-300]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "조준 이동 (u/s)",
+          "id": "iADS:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 50,
+            "max": 350,
+            "step": 5
+          },
+          "help": "견착 조준 중에는 질주가 중단됩니다. 기본값 205 u/s. [50-350]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "일반 달리기 (u/s)",
+          "id": "iRun:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 150,
+            "max": 500,
+            "step": 5
+          },
+          "help": "걷기보다 높고 질주보다 낮게 설정하세요. 기본값 350 u/s. [150-500]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "일반 질주 (u/s)",
+          "id": "iSprint:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 300,
+            "max": 750,
+            "step": 5
+          },
+          "help": "일반 달리기보다 높게 설정하세요. 기본값 525 u/s. [300-750]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "전술 질주 (u/s)",
+          "id": "iTactical:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 350,
+            "max": 850,
+            "step": 5
+          },
+          "help": "질주보다 높게 설정하고 04에서 켜세요. 기본값 635 u/s. [350-850]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "section",
+          "text": "프리셋별 목표 속도"
+        },
+        {
+          "type": "text",
+          "text": "위 순서대로 라이트 콜옵은 110 / 140 / 175 / 290 / 470 / 560입니다."
+        },
+        {
+          "type": "text",
+          "text": "풀 콜옵은 120 / 160 / 205 / 350 / 525 / 635입니다."
+        },
+        {
+          "type": "text",
+          "text": "바닐라는 일반 이동 시 기존 게임 속도를 유지합니다."
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset2",
+            "params": []
+          },
+          "help": "02 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "03. 방향별 이동",
+      "content": [
+        {
+          "type": "dropdown",
+          "text": "배율 적용 방식",
+          "id": "iDirectionMode:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "개별",
+              "좌우 대칭",
+              "전체 동일"
+            ]
+          },
+          "help": "대칭은 오른쪽 값을 왼쪽에도 적용합니다. 동일은 전방 값을 모든 방향에 적용합니다. 기본값 개별."
+        },
+        {
+          "type": "section",
+          "text": "달리기와 질주 배율"
+        },
+        {
+          "type": "dropdown",
+          "text": "방향별 속도",
+          "id": "iRearMode:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "기존 8방향",
+              "이동별 조절",
+              "전체 100%"
+            ]
+          },
+          "help": "각 이동 속도에 한 번만 적용합니다. 걷기와 조준 속도는 유지합니다. 기본값 이동별 조절."
+        },
+        {
+          "type": "slider",
+          "text": "달리기 후방 (x)",
+          "id": "fRearRun:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "이동별 조절에서 기본 속도에 곱할 배율입니다. 기본값 0.80 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "달리기 후방 대각선 (x)",
+          "id": "fRearRunDiagonal:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "이동별 조절에서 기본 속도에 곱할 배율입니다. 기본값 0.90 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "질주 후방 (x)",
+          "id": "fRearSprint:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "이동별 조절에서 기본 속도에 곱할 배율입니다. 기본값 0.80 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "질주 후방 대각선 (x)",
+          "id": "fRearSprintDiagonal:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "이동별 조절에서 기본 속도에 곱할 배율입니다. 기본값 0.90 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "전술 질주 후방 (x)",
+          "id": "fRearTactical:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "이동별 조절에서 기본 속도에 곱할 배율입니다. 기본값 0.80 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "전술 질주 후방 대각선 (x)",
+          "id": "fRearTacticalDiagonal:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "이동별 조절에서 기본 속도에 곱할 배율입니다. 기본값 0.90 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "측면 공통 배율 (x)",
+          "id": "fSideGait:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "달리기와 질주에 공통 적용합니다. 기본값 1.00 x. [0.5-1.2]"
+        },
+        {
+          "type": "switcher",
+          "text": "방향 사이 부드럽게 연결",
+          "id": "bSmoothRear:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "이동 각도에 따라 배율을 연속적으로 계산합니다. 기본값 켜짐."
+        },
+        {
+          "type": "section",
+          "text": "기존 8방향 배율"
+        },
+        {
+          "type": "slider",
+          "text": "전방 (x)",
+          "id": "fForward:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "전방 이동 배율입니다. 1.00은 프리셋 속도를 유지합니다. 기본값 1.0 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "좌전방 (x)",
+          "id": "fForwardLeft:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "좌전방 이동 배율입니다. 1.00은 프리셋 속도를 유지합니다. 기본값 1.0 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "우전방 (x)",
+          "id": "fForwardRight:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "우전방 이동 배율입니다. 1.00은 프리셋 속도를 유지합니다. 기본값 1.0 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "좌측 (x)",
+          "id": "fLeft:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "좌측 이동 배율입니다. 1.00은 프리셋 속도를 유지합니다. 기본값 1.0 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "우측 (x)",
+          "id": "fRight:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "우측 이동 배율입니다. 1.00은 프리셋 속도를 유지합니다. 기본값 1.0 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "좌후방 (x)",
+          "id": "fBackwardLeft:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "좌후방 이동 배율입니다. 1.00은 프리셋 속도를 유지합니다. 기본값 1.0 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "우후방 (x)",
+          "id": "fBackwardRight:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "우후방 이동 배율입니다. 1.00은 프리셋 속도를 유지합니다. 기본값 1.0 x. [0.5-1.2]"
+        },
+        {
+          "type": "slider",
+          "text": "후방 (x)",
+          "id": "fBackward:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.2,
+            "step": 0.05
+          },
+          "help": "후방 이동 배율입니다. 1.00은 프리셋 속도를 유지합니다. 기본값 1.0 x. [0.5-1.2]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset3",
+            "params": []
+          },
+          "help": "03 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "04. 질주와 전술 질주",
+      "content": [
+        {
+          "type": "section",
+          "text": "전술 질주"
+        },
+        {
+          "type": "text",
+          "text": "FullWOFForward 모드에서 01의 이동 속도 제어를 켜세요."
+        },
+        {
+          "type": "text",
+          "text": "첫 입력으로 바로 질주합니다. 지속 시간과 AP는 07에서 조절하세요."
+        },
+        {
+          "type": "switcher",
+          "text": "전술 질주 사용",
+          "id": "bTactical:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "기존 질주 자세를 유지하며 잠시 속도를 높입니다. 기본값 켜짐."
+        },
+        {
+          "type": "dropdown",
+          "text": "발동 방식",
+          "id": "iActivation:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "질주 두 번",
+              "별도 키"
+            ]
+          },
+          "help": "질주를 두 번 누르거나 질주 중 추가 키를 누릅니다. 기본값 질주 두 번."
+        },
+        {
+          "type": "slider",
+          "text": "두 번 누르기 간격 (ms)",
+          "id": "iDoubleTapMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 100,
+            "max": 600,
+            "step": 25
+          },
+          "help": "실제 경과 시간 기준입니다. 누른 채 유지하면 두 번으로 세지 않습니다. 기본값 300 ms. [100-600]"
+        },
+        {
+          "type": "slider",
+          "text": "별도 키 코드 (VK)",
+          "id": "iHotkey:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 254,
+            "step": 1
+          },
+          "help": "Windows 가상 키 코드입니다. 0은 미지정, 86은 V입니다. 키 중복을 확인하세요. 기본값 0 VK. [0-254]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset4",
+            "params": []
+          },
+          "help": "04 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "05. 관성",
+      "content": [
+        {
+          "type": "section",
+          "text": "가속과 감속"
+        },
+        {
+          "type": "text",
+          "text": "관성은 01에서 켭니다. 게임의 기본 충돌과 감속은 그대로 유지됩니다."
+        },
+        {
+          "type": "slider",
+          "text": "질주 진입 (ms)",
+          "id": "iAccelerationMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 750,
+            "step": 10
+          },
+          "help": "질주 속도까지 WOF가 가속하는 시간입니다. 기본값 120 ms. [0-750]"
+        },
+        {
+          "type": "slider",
+          "text": "질주 해제 (ms)",
+          "id": "iDecelerationMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 750,
+            "step": 10
+          },
+          "help": "계속 이동하면서 질주만 해제했을 때 감속하는 시간입니다. 기본값 150 ms. [0-750]"
+        },
+        {
+          "type": "section",
+          "text": "방향 전환 시 속도 유지율"
+        },
+        {
+          "type": "slider",
+          "text": "45도 전환 (x)",
+          "id": "fRetention45:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.0,
+            "step": 0.01
+          },
+          "help": "방향을 바꿀 때 유지할 비율입니다. 0.90은 90%를 유지합니다. 기본값 0.98 x. [0.5-1]"
+        },
+        {
+          "type": "slider",
+          "text": "90도 전환 (x)",
+          "id": "fRetention90:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.0,
+            "step": 0.01
+          },
+          "help": "방향을 바꿀 때 유지할 비율입니다. 0.90은 90%를 유지합니다. 기본값 0.92 x. [0.5-1]"
+        },
+        {
+          "type": "slider",
+          "text": "135도 전환 (x)",
+          "id": "fRetention135:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.0,
+            "step": 0.01
+          },
+          "help": "방향을 바꿀 때 유지할 비율입니다. 0.90은 90%를 유지합니다. 기본값 0.85 x. [0.5-1]"
+        },
+        {
+          "type": "slider",
+          "text": "180도 전환 (x)",
+          "id": "fRetention180:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.0,
+            "step": 0.01
+          },
+          "help": "방향을 바꿀 때 유지할 비율입니다. 0.90은 90%를 유지합니다. 기본값 0.78 x. [0.5-1]"
+        },
+        {
+          "type": "slider",
+          "text": "전환 감속 강도 (x)",
+          "id": "fTurnStrength:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.05
+          },
+          "help": "0은 감속을 없애고 1은 위 유지율을 그대로 적용합니다. 기본값 1.0 x. [0-1]"
+        },
+        {
+          "type": "section",
+          "text": "전술 질주 전환"
+        },
+        {
+          "type": "slider",
+          "text": "전술 질주 진입 (ms)",
+          "id": "iTacticalInMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 750,
+            "step": 10
+          },
+          "help": "일반 질주에서 전술 질주로 가속하는 시간입니다. 기본값 120 ms. [0-750]"
+        },
+        {
+          "type": "slider",
+          "text": "일반 질주 복귀 (ms)",
+          "id": "iTacticalOutMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 750,
+            "step": 10
+          },
+          "help": "전술 질주가 끝난 뒤 일반 질주 속도로 돌아오는 시간입니다. 기본값 150 ms. [0-750]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset5",
+            "params": []
+          },
+          "help": "05 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "06. 애니메이션",
+      "content": [
+        {
+          "type": "section",
+          "text": "방향별 질주 자세"
+        },
+        {
+          "type": "text",
+          "text": "01에서 질주 애니메이션을 켜세요. 방향별 자세를 꺼도 이동은 유지됩니다."
+        },
+        {
+          "type": "switcher",
+          "text": "전방",
+          "id": "bPoseForward:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "게임의 전방 질주 자세를 요청합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "전방 대각선",
+          "id": "bPoseFrontDiagonal:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "해당 방향의 하체 이동에 질주 상체 자세를 더합니다. 호환 그래프가 필요합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "측면",
+          "id": "bPoseSide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "해당 방향의 하체 이동에 질주 상체 자세를 더합니다. 호환 그래프가 필요합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "후방 대각선",
+          "id": "bPoseRearDiagonal:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "해당 방향의 하체 이동에 질주 상체 자세를 더합니다. 호환 그래프가 필요합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "후방",
+          "id": "bPoseBackward:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "해당 방향의 하체 이동에 질주 상체 자세를 더합니다. 호환 그래프가 필요합니다. 기본값 켜짐."
+        },
+        {
+          "type": "section",
+          "text": "상체와 전환"
+        },
+        {
+          "type": "switcher",
+          "text": "상체 방향 보정",
+          "id": "bParentYaw:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "지원되는 자세에서 하체 회전이 상체로 전달되는 양을 줄입니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "보정 강도 (x)",
+          "id": "fPoseStrength:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.05
+          },
+          "help": "0은 보정 없음, 1은 전체 보정입니다. 기본값 1.0 x. [0-1]"
+        },
+        {
+          "type": "slider",
+          "text": "상체 전환 시간 (ms)",
+          "id": "iPoseSmoothingMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0과 100에서는 추가 보간을 끕니다. 기존 애니메이션의 보간은 유지됩니다. 기본값 100 ms. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "전방 경유 허용 시간 (ms)",
+          "id": "iForwardHandoffMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 5
+          },
+          "help": "대각선 사이에 잠깐 전방을 거칠 때 자세를 유지합니다. 입력 해제는 즉시 처리합니다. 기본값 100 ms. [0-100]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset6",
+            "params": []
+          },
+          "help": "06 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "07. AP와 지구력",
+      "content": [
+        {
+          "type": "section",
+          "text": "질주 비용"
+        },
+        {
+          "type": "text",
+          "text": "WOF가 담당하는 구간에만 배율을 적용합니다. 무료 질주 효과는 유지됩니다."
+        },
+        {
+          "type": "text",
+          "text": "게임에서 직접 차감하는 전방 질주 비용은 그대로입니다."
+        },
+        {
+          "type": "switcher",
+          "text": "WOF AP 소모",
+          "id": "bAP:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "WOF가 담당하는 질주 구간의 AP 비용을 적용합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "일반 질주 비용 (x)",
+          "id": "fNormalAP:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.25,
+            "max": 2.0,
+            "step": 0.05
+          },
+          "help": "기본 질주 비용에 곱합니다. 기본값 1.0 x. [0.25-2]"
+        },
+        {
+          "type": "slider",
+          "text": "전술 질주 비용 (x)",
+          "id": "fTacticalAP:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 1.0,
+            "max": 3.0,
+            "step": 0.05
+          },
+          "help": "전술 질주 중 사용할 비용 배율입니다. 기본값 1.8 x. [1-3]"
+        },
+        {
+          "type": "dropdown",
+          "text": "AP 고갈 후 재진입",
+          "id": "iExhaustion:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "키 재입력",
+              "회복 후 복귀"
+            ]
+          },
+          "help": "질주 키를 놓고 다시 누르거나 AP 회복 후 복귀하도록 설정합니다. 기본값 키 재입력."
+        },
+        {
+          "type": "section",
+          "text": "전술 질주 시간"
+        },
+        {
+          "type": "slider",
+          "text": "최대 지속 시간 (s)",
+          "id": "fDuration:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 15.0,
+            "step": 0.5
+          },
+          "help": "게임 시간 기준입니다. AP가 무료여도 시간이 지나면 종료합니다. 기본값 4.0 s. [0.5-15]"
+        },
+        {
+          "type": "slider",
+          "text": "재사용 대기시간 (s)",
+          "id": "fCooldown:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 30.0,
+            "step": 0.5
+          },
+          "help": "전술 질주가 끝난 뒤 다시 사용할 때까지의 게임 시간입니다. 기본값 5.0 s. [0-30]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset7",
+            "params": []
+          },
+          "help": "07 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "08. 호환성",
+      "content": [
+        {
+          "type": "section",
+          "text": "다른 동작과의 전환"
+        },
+        {
+          "type": "switcher",
+          "text": "ZK 슬라이딩 연동",
+          "id": "bZK:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "지원되는 ZK 버전이 연결되면 WOF 전방 질주 자격을 전달합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "전투 후 질주 복귀",
+          "id": "bAutoResume:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "전투 동작이 끝나고 이동과 질주 키를 계속 누르는 경우에만 복귀합니다. 기본값 켜짐."
+        },
+        {
+          "type": "section",
+          "text": "항상 적용되는 보호"
+        },
+        {
+          "type": "text",
+          "text": "1인칭에서는 개입하지 않습니다. 외부 이동과 게임의 이동 제한이 우선합니다."
+        },
+        {
+          "type": "text",
+          "text": "MWB 질주 시야각 억제는 선택 설치 파일에서 관리합니다."
+        },
+        {
+          "type": "text",
+          "text": "시간 배율은 기존 게임 설정을 따릅니다."
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset8",
+            "params": []
+          },
+          "help": "08 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "09. 진단",
+      "content": [
+        {
+          "type": "section",
+          "text": "기록"
+        },
+        {
+          "type": "switcher",
+          "text": "기본 로그",
+          "id": "bLog:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "WOF 실행 상태와 주요 사건을 기록합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "이동 CSV",
+          "id": "bCSV:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "이동 상태와 실제 좌표를 표로 저장합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "고해상도 전환 CSV",
+          "id": "bTransitions:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "이동 CSV와 함께 켜면 전환 전후를 자세히 기록합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "section",
+          "text": "세부 진단"
+        },
+        {
+          "type": "switcher",
+          "text": "애니메이션",
+          "id": "bAnimationTrace:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "자세 진입과 종료 검사 결과를 기록합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "속도",
+          "id": "bSpeedTrace:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "속도 입력과 출력, 감쇠 판정 근거를 기록합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "AP 비용",
+          "id": "bAPTrace:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "지구력과 무료 질주 판정 근거를 기록합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "ZK 연동",
+          "id": "bZKTrace:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "슬라이딩 자격 전달 상태를 기록합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "text",
+          "text": "실제 적용값은 F4SE 폴더의 WOF 세션 로그에서 확인하세요."
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset9",
+            "params": []
+          },
+          "help": "09 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "10. 슬라이딩",
+      "content": [
+        {
+          "type": "text",
+          "text": "WOF 슬라이딩은 C, ZK는 웅크리기입니다. 키가 겹치면 아래에서 바꾸세요."
+        },
+        {
+          "type": "text",
+          "text": "ZK 1.4.0 필요. 하체 실험에는 로컬 그래프와 MWB 교체 규칙도 필요합니다."
+        },
+        {
+          "type": "text",
+          "text": "지상에서 질주하며 슬라이딩 키를 누르세요. 추진이 시작되면 이동키를 놓아도 됩니다."
+        },
+        {
+          "type": "text",
+          "text": "끊김 후 질주와 C를 놓고 평지에서 이동하면 하체를 다시 확인합니다."
+        },
+        {
+          "type": "text",
+          "text": "제어 모드에서 몸이 내려가지 않으면 다음 전방 입력은 전신 모션만 시험합니다."
+        },
+        {
+          "type": "switcher",
+          "text": "슬라이딩 연동",
+          "id": "bSlides:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "WOF 연동만 끕니다. ZK 원본은 그대로 작동합니다. 기본값 켜짐."
+        },
+        {
+          "type": "dropdown",
+          "text": "작동 모드",
+          "id": "iSlideMode:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "끄기",
+              "ZK 기본",
+              "전신 진단",
+              "하체 시험",
+              "WOF 제어"
+            ]
+          },
+          "help": "진단은 전신, 하체는 이동 없는 시험, WOF 제어는 하체와 추진을 함께 씁니다. 기본값 WOF 제어."
+        },
+        {
+          "type": "slider",
+          "text": "슬라이딩 키 VK",
+          "id": "iSlideKey:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 254,
+            "step": 1
+          },
+          "help": "0은 미지정, 67은 C입니다. 웅크리기와 다른 키를 쓰세요. 기본값 67. [0-254]"
+        },
+        {
+          "type": "switcher",
+          "text": "비전방 ZK 자격 실험",
+          "id": "bSlideTicket:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "ZK에 질주 자격만 전달합니다. 이동 방향은 ZK가 정합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "하체 8방향",
+          "id": "bSlideOmni:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "끄면 전방만 허용합니다. 전신 진단은 항상 전방만 지원합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "최소 질주 시간 (s)",
+          "id": "fSlideMinimum:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          },
+          "help": "직전 실제 질주가 필요합니다. 같은 틱 입력은 제외됩니다. 기본값 0.35 s. [0-1]"
+        },
+        {
+          "type": "switcher",
+          "text": "슬라이드 로그",
+          "id": "bSlideLog:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "시작과 종료 사유를 기본 로그와 CSV에 기록합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "고해상도 기록",
+          "id": "bSlideHigh:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "상세 CSV를 켠 경우 활주 구간 전체를 보존합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "section",
+          "text": "슬라이딩 스타일"
+        },
+        {
+          "type": "dropdown",
+          "text": "슬라이딩 프리셋",
+          "id": "iSlidePreset:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "사실적",
+              "아케이드",
+              "풀 콜옵",
+              "영화풍",
+              "사용자 지정"
+            ]
+          },
+          "help": "이동 프리셋과 독립적입니다. 아래 시간, 거리, 감속을 바꾸면 사용자 지정으로 전환됩니다. 기본값 영화풍."
+        },
+        {
+          "type": "text",
+          "text": "일반/전술(m)  사실적 3.5 / 4.5, 아케이드 5 / 6.5, 풀 콜옵 7.5 / 9, 영화풍 10 / 12"
+        },
+        {
+          "type": "text",
+          "text": "아래 시간·거리·감속은 사용자 지정 보관값입니다. 변경은 다음 활주부터 적용됩니다."
+        },
+        {
+          "type": "switcher",
+          "text": "거리로 시간 자동 계산",
+          "id": "bSlideAutoTime:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "속도와 감속 곡선으로 활주 시간을 정합니다. 안전 범위를 벗어나면 거리와 시간을 제한합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "slider",
+          "text": "감속 강도 (%)",
+          "id": "iSlideBrake:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 50,
+            "max": 200,
+            "step": 5
+          },
+          "help": "감속 시점을 바꿉니다. 자동 계산 시 전체 시간도 바뀝니다. 기본값 100 %. [50-200]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectSlideCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "슬라이딩 AP 배율 (%)",
+          "id": "iSlideAPScale:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 300,
+            "step": 5
+          },
+          "help": "WOF가 소모하는 일반 및 전술 활주 AP에만 적용됩니다. 기본값 100 %. [0-300]"
+        },
+        {
+          "type": "switcher",
+          "text": "질주 속도 반영",
+          "id": "bSlideScaleSprint:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "일반 활주 시 질주 속도와 프리셋 영향 값을 사용합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "전술 질주 속도 반영",
+          "id": "bSlideScaleTactical:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "전술 활주 시 전술 질주 속도와 프리셋 영향 값을 사용합니다. 기본값 켜짐."
+        },
+        {
+          "type": "dropdown",
+          "text": "슬라이딩 방향",
+          "id": "iSlideSteering:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "고정",
+              "제한 조향",
+              "자유 조향"
+            ]
+          },
+          "help": "고정은 진입한 월드 방향을 유지합니다. 시선은 자유롭게 돌릴 수 있습니다. 기본값 고정."
+        },
+        {
+          "type": "button",
+          "text": "예상 거리와 시간 확인",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ReadStatus",
+            "params": []
+          },
+          "help": "메뉴 종료 후 실제 설정으로 계산된 예상값과 제한 여부를 확인합니다."
+        },
+        {
+          "type": "section",
+          "text": "하체 동작 시간"
+        },
+        {
+          "type": "text",
+          "text": "전체 시간은 진입, 일반 또는 전술 활주, 복귀 시간을 더한 값입니다."
+        },
+        {
+          "type": "switcher",
+          "text": "부드러운 진입",
+          "id": "bSlidePoseSmoothing:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "설정한 진입 곡선에 따라 하체를 점진적으로 낮춥니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "진입 시간 (ms)",
+          "id": "iSlideEntryBlendMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 100,
+            "max": 500,
+            "step": 5
+          },
+          "help": "예비 동작을 포함한 게임 시간입니다. 키 입력은 즉시 처리합니다. 기본값 280 ms. [100-500]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectSlideCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "예비 동작 시간 (ms)",
+          "id": "iSlideAnticipationMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 5
+          },
+          "help": "몸을 낮추기 시작하는 구간입니다. 전체 진입 시간의 절반까지 적용합니다. 기본값 70 ms. [0-100]"
+        },
+        {
+          "type": "dropdown",
+          "text": "진입 보간 곡선",
+          "id": "iSlideEntryCurve:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "선형",
+              "스무스스텝",
+              "스무더스텝"
+            ]
+          },
+          "help": "스무더스텝 선택 시 기본으로 관성 감쇠를 대신 사용합니다. INI에서 끌 수 있습니다. 기본값 스무더스텝."
+        },
+        {
+          "type": "slider",
+          "text": "일반 활주 시간 (ms)",
+          "id": "iSlideGlideMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 200,
+            "max": 2000,
+            "step": 5
+          },
+          "help": "일반 질주에서 진입한 뒤 낮은 자세로 미끄러지는 구간입니다. 기본값 950 ms. [200-2000]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectSlideCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "전술 활주 시간 (ms)",
+          "id": "iTacSlideGlideMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 200,
+            "max": 2500,
+            "step": 5
+          },
+          "help": "전술 질주 연계 시 일반 활주 시간을 대신합니다. 기본값 1200 ms. [200-2500]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectSlideCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "복귀 시간 (ms)",
+          "id": "iSlideExitBlendMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 100,
+            "max": 500,
+            "step": 5
+          },
+          "help": "일반 및 전술 활주에서 다음 자세로 전환하는 시간입니다. 기본값 320 ms. [100-500]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectSlideCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "section",
+          "text": "하체 경로 전용"
+        },
+        {
+          "type": "switcher",
+          "text": "지향사격 시 활주",
+          "id": "bSlideHip:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "발사 입력을 막지 않고 활주를 유지합니다. 발사는 게임이 처리합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "조준 시 활주",
+          "id": "bSlideADS:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "조준을 강제하지 않습니다. 기존 조준 입력을 유지합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "재장전 시 종료",
+          "id": "bSlideReload:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "켜면 재장전을 시작할 때 활주를 끝냅니다. 재장전 입력은 항상 우선합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "캔슬 허용",
+          "id": "bSlideCancel:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "개인 하체 레이어만 해제합니다. 전신 모션은 자연 종료합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "캔슬 최소 시간 (s)",
+          "id": "fSlideCancelTime:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 0.8,
+            "step": 0.05
+          },
+          "help": "두 번째 입력 캔슬을 허용할 게임 시간입니다. 기본값 0.20 s. [0-0.8]"
+        },
+        {
+          "type": "switcher",
+          "text": "점프 시 종료",
+          "id": "bSlideJump:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "점프 입력은 그대로 전달합니다. 공중에서는 항상 추진을 멈춥니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "같은 키로 종료",
+          "id": "bSlideAgain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "지정 키를 다시 눌러 활주를 종료합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "질주 자동 복귀",
+          "id": "bSlideResume:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "끄면 질주 키를 다시 누를 때까지 일반 이동합니다. 기본값 켜짐."
+        },
+        {
+          "type": "section",
+          "text": "WOF 이동 실험"
+        },
+        {
+          "type": "slider",
+          "text": "초기 속도 (u/s)",
+          "id": "fSlideInitial:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 300,
+            "max": 850,
+            "step": 5
+          },
+          "help": "풀 콜옵 기준입니다. 한계는 초당 900유닛입니다. 기본값 600 u/s. [300-850]"
+        },
+        {
+          "type": "slider",
+          "text": "프리셋 영향",
+          "id": "fSlideInherit:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          },
+          "help": "1은 질주 목표 비율, 0은 고정 초기 속도입니다. 기본값 1. [0-1]"
+        },
+        {
+          "type": "slider",
+          "text": "일반 목표 거리 (m)",
+          "id": "fSlideTargetMeters:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 2,
+            "max": 15,
+            "step": 0.1
+          },
+          "help": "속도와 시간에 맞춰 가능한 거리로 제한합니다. 막힌 거리는 보충하지 않습니다. 기본값 7.5 m. [2-15]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectSlideCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "재사용 대기 (s)",
+          "id": "fSlideCooldown:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.2,
+            "max": 3,
+            "step": 0.1
+          },
+          "help": "캔슬 이후에도 유지되는 게임 시간입니다. 기본값 0.4 s. [0.2-3]"
+        },
+        {
+          "type": "slider",
+          "text": "종료 속도 (u/s)",
+          "id": "fSlideEnd:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "추진을 일찍 끝낼 속도입니다. 0은 끝까지 유지합니다. 기본값 0 u/s. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "최대 조향각 (deg)",
+          "id": "fSlideLimit:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 15,
+            "step": 1
+          },
+          "help": "최초 진행 방향 기준 최대 각도입니다. 기본값 15 deg. [0-15]"
+        },
+        {
+          "type": "slider",
+          "text": "조향 강도",
+          "id": "fSlideStrength:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          },
+          "help": "조향 반응 속도입니다. 추진력을 추가하지 않습니다. 기본값 0.25. [0-1]"
+        },
+        {
+          "type": "section",
+          "text": "전술 및 비용"
+        },
+        {
+          "type": "switcher",
+          "text": "전술 질주 연계",
+          "id": "bSlideTactical:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "전술 질주 중 전용 곡선을 선택합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "전술 초기 속도 (u/s)",
+          "id": "fTacSlideInitial:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 350,
+            "max": 900,
+            "step": 5
+          },
+          "help": "전술 질주에서 시작하는 초기 속도입니다. 기본값 720 u/s. [350-900]"
+        },
+        {
+          "type": "slider",
+          "text": "전술 목표 거리 (m)",
+          "id": "fTacSlideTargetMeters:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 3,
+            "max": 20,
+            "step": 0.1
+          },
+          "help": "전술 활주의 속도와 시간에 맞춰 가능한 거리로 제한합니다. 기본값 9.0 m. [3-20]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectSlideCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "전술 재사용 대기 (s)",
+          "id": "fTacSlideCooldown:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.2,
+            "max": 3,
+            "step": 0.1
+          },
+          "help": "전술 활주 이후의 게임 시간입니다. 기본값 0.7 s. [0.2-3]"
+        },
+        {
+          "type": "switcher",
+          "text": "독립 AP 비용",
+          "id": "bSlideAP:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "제어 모드에서만 적용됩니다. 무료 질주와 별도입니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "일반 비용 (AP)",
+          "id": "fSlideCost:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 80,
+            "step": 1
+          },
+          "help": "일반 활주 실제 추진 후 한 번 차감합니다. 기본값 20 AP. [0-80]"
+        },
+        {
+          "type": "slider",
+          "text": "전술 비용 (AP)",
+          "id": "fTacSlideCost:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 80,
+            "step": 1
+          },
+          "help": "전술 활주 실제 추진 후 한 번 차감합니다. 기본값 30 AP. [0-80]"
+        },
+        {
+          "type": "section",
+          "text": "WOF 슬라이딩 효과음"
+        },
+        {
+          "type": "text",
+          "text": "WOF 전용 음량입니다. 게임과 ZK 기본 활주 음량은 바뀌지 않습니다."
+        },
+        {
+          "type": "text",
+          "text": "선택 파일 폴더   Data/Sound/FX/WOF/   ·   PCM 16비트 WAV"
+        },
+        {
+          "type": "switcher",
+          "text": "활주 효과음",
+          "id": "bSlideAudio:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "설치된 ZK 1.4.0의 두 WAV가 있어야 WOF 효과음이 재생됩니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "전체 효과음 음량",
+          "id": "fSlideMaster:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          },
+          "help": "아래 효과음에 공통으로 곱하는 음량입니다. 0은 음소거입니다. 기본값 0.65. [0-1]"
+        },
+        {
+          "type": "slider",
+          "text": "진입 충격음",
+          "id": "fSlideHit:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          },
+          "help": "활주가 시작될 때 바닥에 닿는 소리입니다. 기본값 0.80. [0-1]"
+        },
+        {
+          "type": "slider",
+          "text": "지면 마찰음",
+          "id": "fSlideMoving:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          },
+          "help": "바닥을 따라 미끄러지는 소리의 음량입니다. 기본값 0.75. [0-1]"
+        },
+        {
+          "type": "slider",
+          "text": "장비 소리",
+          "id": "fSlideGear:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          },
+          "help": "직접 설치한 SlideEquipment.wav가 있을 때만 재생합니다. 기본값 0.45. [0-1]"
+        },
+        {
+          "type": "slider",
+          "text": "종료 효과음",
+          "id": "fSlideExit:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          },
+          "help": "직접 설치한 SlideExit.wav가 있을 때만 재생합니다. 기본값 0.65. [0-1]"
+        },
+        {
+          "type": "switcher",
+          "text": "효과음 진단 기록",
+          "id": "bSlideAudioLog:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "활주 효과음의 재생과 종료를 진단 기록에 남깁니다. 기본값 꺼짐."
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset10",
+            "params": []
+          },
+          "help": "10 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "11. 절차적 애니메이션",
+      "content": [
+        {
+          "type": "section",
+          "text": "3인칭 몸동작"
+        },
+        {
+          "type": "text",
+          "text": "몸동작 모드와 단계, 자동 시험은 13 실험실에서 선택합니다."
+        },
+        {
+          "type": "dropdown",
+          "text": "관절별 비교",
+          "id": "iJointSet:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "선택 단계 전체",
+              "골반",
+              "척추 1",
+              "척추 2",
+              "목",
+              "왼쪽 쇄골",
+              "오른쪽 쇄골"
+            ]
+          },
+          "help": "선택 단계가 지원하는 관절 한 곳만 구동할 수 있습니다. 기본값 선택 단계 전체."
+        },
+        {
+          "type": "switcher",
+          "text": "상세 연속 표본",
+          "id": "bMotionDetail:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "평소 연속 표본 묶음과 실험 중 모든 평가를 기록합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "section",
+          "text": "시각 검증 및 단축키"
+        },
+        {
+          "type": "dropdown",
+          "text": "쇼케이스 강도 순환",
+          "id": "iCycleKey65:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "끄기",
+              "F8",
+              "F6",
+              "F2",
+              "F3",
+              "F4"
+            ]
+          },
+          "help": "100%, 150%, 200% 순으로 전환합니다. 다른 단축키와 겹치지 않게 선택하세요. 기본값 끄기."
+        },
+        {
+          "type": "dropdown",
+          "text": "신체 관성 긴급 중단",
+          "id": "iEmergencyKey65:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "끄기",
+              "F8",
+              "F6",
+              "F2",
+              "F3",
+              "F4"
+            ]
+          },
+          "help": "시험과 자세 보정을 중단합니다. 기본값 끄기."
+        },
+        {
+          "type": "switcher",
+          "text": "슬라이딩 복구 대시보드",
+          "id": "bSlideStatus65:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "3인칭에서 준비 상태, 제어권 상실 이유와 시각, 복구와 입력 대기를 표시합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "text",
+          "text": "14번 질주 입력 표시와 이동 제어권 표시를 꺼야 이 패널이 보입니다."
+        },
+        {
+          "type": "text",
+          "text": "상실 시각은 로그 기준 초, 복구와 입력 대기 잔여 시간은 ms입니다."
+        },
+        {
+          "type": "button",
+          "text": "시각 검증 시작 / 취소",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "StartDemo",
+            "params": []
+          },
+          "help": "E 단계에서 총을 꺼내고 정지하세요. 기울기, 비틀기와 어깨를 비교합니다. 이동 시 취소됩니다."
+        },
+        {
+          "type": "dropdown",
+          "text": "신체 관성 비교 키",
+          "id": "iBodyKey64:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "끄기",
+              "F11",
+              "F2",
+              "F3",
+              "F4"
+            ]
+          },
+          "help": "3인칭에서 신체 관성만 전환합니다. 다른 모드와 겹치면 변경하세요. 기본값 끄기."
+        },
+        {
+          "type": "dropdown",
+          "text": "시각 검증 시작·취소 키",
+          "id": "iProofKey:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "끄기",
+              "F10",
+              "F6",
+              "F7",
+              "F8"
+            ]
+          },
+          "help": "총기 인출 후 정지하세요. F10은 다른 모드와 겹칠 수 있습니다. 기본값 끄기."
+        },
+        {
+          "type": "slider",
+          "text": "출발 기울기",
+          "id": "fStartGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "출발과 가속 반응을 조절합니다. 기본값 1. [0-1.5]"
+        },
+        {
+          "type": "slider",
+          "text": "급정지 관성",
+          "id": "fStopGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "감속 후 남는 몸통 반응입니다. 기본값 1. [0-1.5]"
+        },
+        {
+          "type": "slider",
+          "text": "측면 반응",
+          "id": "fSideGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "좌우 체중 이동을 조절합니다. 기본값 1. [0-1.5]"
+        },
+        {
+          "type": "slider",
+          "text": "방향 전환 반응",
+          "id": "fTurnGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "방향 전환에 따른 비틀림을 조절합니다. 기본값 1. [0-1.5]"
+        },
+        {
+          "type": "slider",
+          "text": "원형 질주 기울기",
+          "id": "fCurveGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "실제 경로가 휠 때 안쪽으로 기웁니다. 기본값 1. [0-1.5]"
+        },
+        {
+          "type": "slider",
+          "text": "관절 반응 시간차",
+          "id": "fPhaseGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "관절별 응답 차이를 조절합니다. 기본값 1. [0-1.5]"
+        },
+        {
+          "type": "slider",
+          "text": "사격 시 잔여 강도",
+          "id": "fFireRetain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 0.25,
+            "step": 0.01
+          },
+          "help": "사격 보호 한도 안에서만 적용합니다. 기본값 0.05. [0-0.25]"
+        },
+        {
+          "type": "slider",
+          "text": "재장전 시 잔여 강도",
+          "id": "fReloadRetain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 0.25,
+            "step": 0.01
+          },
+          "help": "무기 자세 보호가 우선합니다. 기본값 0.04. [0-0.25]"
+        },
+        {
+          "type": "slider",
+          "text": "슬라이딩 신체 반응",
+          "id": "fSlideBodyGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          },
+          "help": "하체 마스크 구간은 기존 모션을 유지합니다. 기본값 1. [0-1]"
+        },
+        {
+          "type": "slider",
+          "text": "합성 몸통 상한",
+          "id": "fTorsoLimit:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 1,
+            "max": 5.45,
+            "step": 0.05
+          },
+          "help": "100% 기준 합성 상한입니다. 검증된 실험 그래프에서 최대 두 배까지 조절됩니다. 기본값 5.45. [1-5.45]"
+        },
+        {
+          "type": "switcher",
+          "text": "캐릭터 기준 XYZ 보정",
+          "id": "bXYZCalibration:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "B 이상에서 관절 방향에 맞춰 회전축을 계산합니다. 끄면 이전 계산을 사용합니다. 기본값 켜짐."
+        },
+        {
+          "type": "button",
+          "text": "DLL 적용 상태 재조회",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ReadStatus",
+            "params": []
+          },
+          "help": "메뉴를 닫으면 단계, 관절, 채널 수, 수락 상태, 처리 시간과 차단 사유를 표시합니다."
+        },
+        {
+          "type": "button",
+          "text": "원래 자세로 복귀",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ClearBoneRequests",
+            "params": []
+          },
+          "help": "실험을 종료하고 몸동작 모드를 끕니다. 다른 모드의 자세는 유지합니다."
+        },
+        {
+          "type": "switcher",
+          "text": "이동 전환 관성",
+          "id": "bMotionTransitions:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "이동 자세 전환 시 잔여 회전을 완화합니다. 실제 이동 속도는 그대로입니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "전체 몸동작 강도",
+          "id": "fBodyStrength:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "이 값을 바꾸면 몸동작만 사용자 지정으로 바뀝니다. 이동 속도는 그대로입니다. 기본값 1.0. [0-1.5]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectBodyCustom",
+            "params": []
+          }
+        },
+        {
+          "type": "switcher",
+          "text": "가속 시 기울기",
+          "id": "bAccelerationLean:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "앞으로 가속할 때 몸통을 기울이는 효과를 계산합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "감속 시 기울기",
+          "id": "bDecelerationLean:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "감속할 때 무게중심이 낮아지는 정도를 계산합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "좌우 기울기",
+          "id": "bDirectionalLean:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "좌우 이동 속도와 가속도에 맞춰 몸통의 기울기를 계산합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "회전 관성",
+          "id": "bTurnInertia:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "방향을 바꿀 때 몸통의 회전 반응을 계산합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "어깨 관성",
+          "id": "bShoulderInertia:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "E 단계에서 몸통을 따라오는 어깨 움직임을 조절합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "머리 안정화",
+          "id": "bHeadStabilization:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "머리의 반응을 완화합니다. 카메라를 강제로 돌리지 않습니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "조준 중 몸동작 강도",
+          "id": "fADSMotionStrength:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1,
+            "step": 0.01
+          },
+          "help": "조준 시 몸동작 배율입니다. 조준과 양손 파지 보호를 우선합니다. 기본값 0.08. [0-1]"
+        },
+        {
+          "type": "slider",
+          "text": "복귀 시간 배율",
+          "id": "fRecoveryStrength:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.25,
+            "max": 2,
+            "step": 0.05
+          },
+          "help": "값이 클수록 원래 자세로 천천히 돌아옵니다. 1은 기본 복귀 시간입니다. 기본값 1.0. [0.25-2]"
+        },
+        {
+          "type": "section",
+          "text": "슬라이딩 전환"
+        },
+        {
+          "type": "switcher",
+          "text": "고급 관성 보간 사용",
+          "id": "bAdvancedInertialization:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "스무더스텝 슬라이딩 전환을 부드럽게 합니다. 위 몸동작 설정과 독립적입니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "슬라이딩 전환 강도",
+          "id": "fSlideTransitionStrength:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "슬라이딩 보간 강도를 조절합니다. 0은 기존 곡선으로 돌아갑니다. 기본값 1.0. [0-1.5]"
+        },
+        {
+          "type": "section",
+          "text": "관절별 미세 조절"
+        },
+        {
+          "type": "slider",
+          "text": "골반 반감기 (ms)",
+          "id": "iPelvisHalfMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 25,
+            "max": 150,
+            "step": 5
+          },
+          "help": "값이 크면 해당 관절이 더 천천히 반응합니다. 기본값 45 ms. [25-150]"
+        },
+        {
+          "type": "slider",
+          "text": "골반 강도",
+          "id": "fPelvisGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "0은 해당 관절의 추가 회전을 끕니다. 관절별 안전 제한은 유지됩니다. 기본값 1.0. [0-1.5]"
+        },
+        {
+          "type": "slider",
+          "text": "척추 1 반감기 (ms)",
+          "id": "iSpine1HalfMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 25,
+            "max": 150,
+            "step": 5
+          },
+          "help": "값이 크면 해당 관절이 더 천천히 반응합니다. 기본값 60 ms. [25-150]"
+        },
+        {
+          "type": "slider",
+          "text": "척추 1 강도",
+          "id": "fSpine1Gain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "0은 해당 관절의 추가 회전을 끕니다. 관절별 안전 제한은 유지됩니다. 기본값 1.0. [0-1.5]"
+        },
+        {
+          "type": "slider",
+          "text": "척추 2 반감기 (ms)",
+          "id": "iSpine2HalfMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 25,
+            "max": 150,
+            "step": 5
+          },
+          "help": "값이 크면 해당 관절이 더 천천히 반응합니다. 기본값 80 ms. [25-150]"
+        },
+        {
+          "type": "slider",
+          "text": "척추 2 강도",
+          "id": "fSpine2Gain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "0은 해당 관절의 추가 회전을 끕니다. 관절별 안전 제한은 유지됩니다. 기본값 1.0. [0-1.5]"
+        },
+        {
+          "type": "slider",
+          "text": "목 반감기 (ms)",
+          "id": "iNeckHalfMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 25,
+            "max": 150,
+            "step": 5
+          },
+          "help": "값이 크면 해당 관절이 더 천천히 반응합니다. 기본값 55 ms. [25-150]"
+        },
+        {
+          "type": "slider",
+          "text": "목 강도",
+          "id": "fNeckGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "0은 해당 관절의 추가 회전을 끕니다. 관절별 안전 제한은 유지됩니다. 기본값 1.0. [0-1.5]"
+        },
+        {
+          "type": "slider",
+          "text": "왼쪽 쇄골 반감기 (ms)",
+          "id": "iLeftClavicleHalfMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 25,
+            "max": 150,
+            "step": 5
+          },
+          "help": "값이 크면 해당 관절이 더 천천히 반응합니다. 기본값 95 ms. [25-150]"
+        },
+        {
+          "type": "slider",
+          "text": "왼쪽 쇄골 강도",
+          "id": "fLeftClavicleGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "0은 해당 관절의 추가 회전을 끕니다. 관절별 안전 제한은 유지됩니다. 기본값 1.0. [0-1.5]"
+        },
+        {
+          "type": "slider",
+          "text": "오른쪽 쇄골 반감기 (ms)",
+          "id": "iRightClavicleHalfMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 25,
+            "max": 150,
+            "step": 5
+          },
+          "help": "값이 크면 해당 관절이 더 천천히 반응합니다. 기본값 95 ms. [25-150]"
+        },
+        {
+          "type": "slider",
+          "text": "오른쪽 쇄골 강도",
+          "id": "fRightClavicleGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "0은 해당 관절의 추가 회전을 끕니다. 관절별 안전 제한은 유지됩니다. 기본값 1.0. [0-1.5]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset11",
+            "params": []
+          },
+          "help": "11 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "12. 개발자 실험",
+      "content": [
+        {
+          "type": "section",
+          "text": "안전 및 진단"
+        },
+        {
+          "type": "text",
+          "text": "DirectBoneAllowed=0인 INI에서는 관절에 직접 적용할 수 없습니다."
+        },
+        {
+          "type": "text",
+          "text": "실험 중에는 몸동작 적용을 멈춥니다. 게임 로드 시 실험은 자동으로 시작되지 않습니다."
+        },
+        {
+          "type": "button",
+          "text": "긴급 중단 및 요청 해제",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "EmergencyStop",
+            "params": []
+          },
+          "help": "두 적용 요청을 끄고 긴급 중단을 켭니다. 메뉴를 닫으면 안전하게 복원합니다."
+        },
+        {
+          "type": "switcher",
+          "text": "긴급 중단",
+          "id": "bMotionEmergency:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "두 관절 적용 요청을 해제합니다. 다시 실험하려면 긴급 중단을 먼저 끄세요. 기본값 꺼짐.",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ClearBoneRequests",
+            "params": []
+          }
+        },
+        {
+          "type": "switcher",
+          "text": "몸동작 진단 기록",
+          "id": "bMotionDiagnostics:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "09에서 기본 로그를 켜고 텍스트 로그의 E6Pose로 두 모드의 단계를 확인하세요. 기본값 꺼짐."
+        },
+        {
+          "type": "section",
+          "text": "적용 대상 한 곳"
+        },
+        {
+          "type": "dropdown",
+          "text": "대상 관절",
+          "id": "iBoneTarget:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "척추 1",
+              "척추 2",
+              "골반",
+              "왼쪽 쇄골",
+              "오른쪽 쇄골",
+              "목"
+            ]
+          },
+          "help": "개발자 실험 전용입니다. 일반 플레이의 관절 단계는 바뀌지 않습니다. 기본값 척추 1."
+        },
+        {
+          "type": "section",
+          "text": "6초간 한 번만 실험"
+        },
+        {
+          "type": "dropdown",
+          "text": "실험 회전축",
+          "id": "iBoneAxis:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "X",
+              "Y",
+              "Z"
+            ]
+          },
+          "help": "단일 관절 실험에서 사용할 로컬 회전축입니다. 기본값 X."
+        },
+        {
+          "type": "slider",
+          "text": "실험 회전 각도 (°)",
+          "id": "fBoneDegrees:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -10,
+            "max": 10,
+            "step": 1
+          },
+          "help": "음수와 양수는 서로 반대 방향입니다. 작은 각도부터 확인하세요. 기본값 2.0 °. [-10-10]"
+        },
+        {
+          "type": "button",
+          "text": "실험 시작",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "StartTrial",
+            "params": []
+          },
+          "help": "안정된 3인칭에서 2초 대기, 1초 회전, 2초 유지, 1초 복귀합니다."
+        },
+        {
+          "type": "button",
+          "text": "다시 실행",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "StartTrial",
+            "params": []
+          },
+          "help": "같은 관절과 각도로도 다시 실행할 수 있습니다. 메뉴를 닫아 적용하세요."
+        },
+        {
+          "type": "button",
+          "text": "일시 중지 / 계속",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "PauseTrial",
+            "params": []
+          },
+          "help": "요청한 실험을 멈추거나 이어서 진행합니다."
+        },
+        {
+          "type": "button",
+          "text": "실험 종료",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "StopTrial",
+            "params": []
+          },
+          "help": "선택한 일반 몸동작 모드로 돌아갑니다."
+        },
+        {
+          "type": "button",
+          "text": "실험 단계 재조회",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ReadStatus",
+            "params": []
+          },
+          "help": "메뉴를 닫고 현재 단계와 그래프 상태를 확인합니다."
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset12",
+            "params": []
+          },
+          "help": "12 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "13. 절차적 애니메이션 실험실",
+      "content": [
+        {
+          "type": "section",
+          "text": "실전 몸동작"
+        },
+        {
+          "type": "switcher",
+          "text": "절차적 신체 관성",
+          "id": "bLabBody:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "정지 실험 전에 켜세요. 기본값 켜짐."
+        },
+        {
+          "type": "dropdown",
+          "text": "몸동작 모드",
+          "id": "iBodyMode63:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "끄기",
+              "은은함",
+              "균형",
+              "영화풍",
+              "사용자 지정",
+              "쇼케이스 100%",
+              "쇼케이스 150%",
+              "쇼케이스 200%",
+              "Extreme 250%",
+              "Extreme 300%",
+              "Extreme 350%",
+              "Extreme 400%",
+              "Extreme 450%",
+              "Extreme 500% Uniform",
+              "Extreme Dynamic",
+              "Extreme Tactical",
+              "WOF 시그니처 — 권장"
+            ]
+          },
+          "help": "시그니처는 430%입니다. 모드 변경 시 단일 시험을 끝냅니다. 기본값 WOF 시그니처 — 권장.",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectMotion",
+            "params": []
+          }
+        },
+        {
+          "type": "dropdown",
+          "text": "적용 단계",
+          "id": "iCalibratedStage:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "A 척추 1",
+              "B +골반",
+              "C +척추 2",
+              "D +목",
+              "E +양쪽 쇄골"
+            ]
+          },
+          "help": "A는 척추 1입니다. 다음 단계마다 표시한 관절이 추가됩니다. 지원되는 관절만 작동합니다. 기본값 E +양쪽 쇄골."
+        },
+        {
+          "type": "text",
+          "text": "500%는 실험용입니다. 제한이 걸리면 실제 명령은 더 작습니다."
+        },
+        {
+          "type": "switcher",
+          "text": "전체 강도 즉시 반영",
+          "id": "bLabLive:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "끄면 전체 강도 적용 버튼으로 반영합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "전체 신체 강도 (%)",
+          "id": "iLabGlobal:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "사용자 지정으로 전환합니다. 기본값 430 %. [0-500]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabChanged",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "가감 버튼 단위 (%)",
+          "id": "iLabStep:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 5,
+            "max": 100,
+            "step": 5
+          },
+          "help": "아래 증감 버튼의 간격입니다. 기본값 5 %. [5-100]"
+        },
+        {
+          "type": "button",
+          "text": "강도 한 단계 올리기",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabUp",
+            "params": []
+          },
+          "help": "0~500%에서 조절합니다."
+        },
+        {
+          "type": "button",
+          "text": "강도 한 단계 내리기",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabDown",
+            "params": []
+          },
+          "help": "0~500%에서 조절합니다."
+        },
+        {
+          "type": "button",
+          "text": "전체 강도 적용",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ApplyLab",
+            "params": []
+          },
+          "help": "0~500%에서 조절합니다."
+        },
+        {
+          "type": "switcher",
+          "text": "무기 무게 반영",
+          "id": "bWeaponWeight:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "장착한 총기의 무게로 관성을 조정합니다. 확인할 수 없으면 기본 배율을 씁니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "관절 시간차 적용",
+          "id": "bLabPhase:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "시간차를 비교합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "관절 반응 시간",
+          "id": "fLabTiming:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "기준 시간의 배율입니다. 기본값 1. [0.5-1.5]"
+        },
+        {
+          "type": "slider",
+          "text": "관절 감쇠",
+          "id": "fLabDamping:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 1.5,
+            "step": 0.05
+          },
+          "help": "감쇠를 조절합니다. 기본값 1. [0.5-1.5]"
+        },
+        {
+          "type": "switcher",
+          "text": "실전 강도 자동 순환",
+          "id": "bLabCycle:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "100~500%를 자동으로 바꿉니다. 기본값 꺼짐.",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabCycle",
+            "params": []
+          }
+        },
+        {
+          "type": "slider",
+          "text": "자동 변경 간격 (s)",
+          "id": "iLabCycleSec:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 10,
+            "max": 60,
+            "step": 5
+          },
+          "help": "실전 순환에만 적용합니다. 기본값 20 s. [10-60]"
+        },
+        {
+          "type": "switcher",
+          "text": "몸동작 상태 표시",
+          "id": "bBodyHUD:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "명령각과 후속 소비 채널 수를 표시합니다. 실제 관절 각도는 로그로 확인하세요. 기본값 꺼짐."
+        },
+        {
+          "type": "dropdown",
+          "text": "알림 언어",
+          "id": "iLabLang:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "한국어",
+              "English"
+            ]
+          },
+          "help": "시험 알림의 언어입니다. 기본값 한국어."
+        },
+        {
+          "type": "slider",
+          "text": "상태 표시 간격 (s)",
+          "id": "iLabRefresh:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 2,
+            "max": 10,
+            "step": 1
+          },
+          "help": "기본 알림 위치를 사용합니다. 기본값 3 s. [2-10]"
+        },
+        {
+          "type": "dropdown",
+          "text": "상태 표시 위치",
+          "id": "iLabCorner:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "왼쪽 위",
+              "오른쪽 위",
+              "왼쪽 아래",
+              "오른쪽 아래"
+            ]
+          },
+          "help": "PrismaUI 사용 시 적용합니다. 기본값 오른쪽 위."
+        },
+        {
+          "type": "slider",
+          "text": "표시 크기 (%)",
+          "id": "iLabSize:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 70,
+            "max": 160,
+            "step": 5
+          },
+          "help": "PrismaUI 사용 시 적용합니다. 기본값 100 %. [70-160]"
+        },
+        {
+          "type": "slider",
+          "text": "알림 지속 시간 (s)",
+          "id": "iLabDuration:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 10,
+            "step": 1
+          },
+          "help": "PrismaUI 사용 시 적용합니다. 기본값 4 s. [1-10]"
+        },
+        {
+          "type": "section",
+          "text": "정지 자동 시험"
+        },
+        {
+          "type": "dropdown",
+          "text": "시험 종류",
+          "id": "iProofMode65:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "3단계 자동 비교",
+              "단일 축 ±",
+              "전체 18축 ±",
+              "빠른 비교 100~500%",
+              "전체 신체 비교 100~500%",
+              "현재 강도 1회"
+            ]
+          },
+          "help": "메뉴를 닫고 정지하세요. 기본값 3단계 자동 비교."
+        },
+        {
+          "type": "dropdown",
+          "text": "단독 시험 관절",
+          "id": "iProofJoint65:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "골반",
+              "척추 1",
+              "척추 2",
+              "목",
+              "왼쪽 쇄골",
+              "오른쪽 쇄골"
+            ]
+          },
+          "help": "시험 중 다른 관절 명령은 0입니다. 기본값 골반."
+        },
+        {
+          "type": "dropdown",
+          "text": "단독 시험 축",
+          "id": "iProofAxis65:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "X",
+              "Y",
+              "Z"
+            ]
+          },
+          "help": "대상 관절의 로컬 축입니다. 기본값 X."
+        },
+        {
+          "type": "slider",
+          "text": "준비 시간",
+          "id": "iCountdown65:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 6,
+            "step": 1
+          },
+          "help": "이동키를 놓은 후 게임 시간 기준 초 단위입니다. 기본값 3. [1-6]"
+        },
+        {
+          "type": "slider",
+          "text": "단계 시간 배율",
+          "id": "fProofTiming65:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.1
+          },
+          "help": "세 강도에 동일하게 적용합니다. 기본값 1. [0.5-2]"
+        },
+        {
+          "type": "slider",
+          "text": "시각 검증 강도",
+          "id": "fProofGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.25,
+            "max": 1,
+            "step": 0.05
+          },
+          "help": "정지 실험에만 적용합니다. 기본값 1. [0.25-1]"
+        },
+        {
+          "type": "slider",
+          "text": "시험 반복 횟수",
+          "id": "iLabRepeats:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 5,
+            "step": 1
+          },
+          "help": "선택한 시험의 반복 횟수입니다. 기본값 1. [1-5]"
+        },
+        {
+          "type": "switcher",
+          "text": "카메라 회전 허용",
+          "id": "bLabObserve:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "정지한 채 시점을 돌릴 수 있습니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "시험 진행 안내",
+          "id": "bLabHUD:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "단계와 강도를 표시합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "button",
+          "text": "자동 비교 실험 시작",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabStart",
+            "params": []
+          },
+          "help": "메뉴를 닫으면 반영됩니다."
+        },
+        {
+          "type": "button",
+          "text": "실험 취소",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabCancel",
+            "params": []
+          },
+          "help": "메뉴를 닫으면 반영됩니다."
+        },
+        {
+          "type": "button",
+          "text": "긴급 관절 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "EmergencyStop",
+            "params": []
+          },
+          "help": "메뉴를 닫으면 반영됩니다."
+        },
+        {
+          "type": "button",
+          "text": "긴급 중단 해제",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabReset",
+            "params": []
+          },
+          "help": "메뉴를 닫으면 반영됩니다."
+        },
+        {
+          "type": "button",
+          "text": "현재 상태 확인",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ReadStatus",
+            "params": []
+          },
+          "help": "메뉴를 닫으면 반영됩니다."
+        },
+        {
+          "type": "text",
+          "text": "기능키는 선택입니다. 시험 후 원래 설정으로 돌아갑니다."
+        },
+        {
+          "type": "section",
+          "text": "관절별 절대 강도"
+        },
+        {
+          "type": "switcher",
+          "text": "관절별 독립 조절",
+          "id": "bLabIndependent:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "전체 강도 대신 아래 6개 값을 적용합니다. 기본값 꺼짐.",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabIndependent",
+            "params": []
+          }
+        },
+        {
+          "type": "switcher",
+          "text": "좌우 쇄골 동기화",
+          "id": "bLabSync:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "오른쪽에도 왼쪽 값을 적용합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "골반 강도 (%)",
+          "id": "iLabPelvis:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "쇼케이스 100% 기준입니다. 기본값 200 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "척추 1 강도 (%)",
+          "id": "iLabSpine1:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "쇼케이스 100% 기준입니다. 기본값 200 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "척추 2 강도 (%)",
+          "id": "iLabSpine2:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "쇼케이스 100% 기준입니다. 기본값 200 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "목 강도 (%)",
+          "id": "iLabNeck:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "쇼케이스 100% 기준입니다. 기본값 200 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "왼쪽 쇄골 강도 (%)",
+          "id": "iLabLeft:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "쇼케이스 100% 기준입니다. 기본값 200 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "오른쪽 쇄골 강도 (%)",
+          "id": "iLabRight:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "쇼케이스 100% 기준입니다. 기본값 200 %. [0-500]"
+        },
+        {
+          "type": "button",
+          "text": "전체 강도 값 복사",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabCopy",
+            "params": []
+          },
+          "help": "관절 슬라이더에만 적용합니다."
+        },
+        {
+          "type": "button",
+          "text": "시험 관절 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabOne",
+            "params": []
+          },
+          "help": "관절 슬라이더에만 적용합니다."
+        },
+        {
+          "type": "button",
+          "text": "모든 관절 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabAll",
+            "params": []
+          },
+          "help": "관절 슬라이더에만 적용합니다."
+        },
+        {
+          "type": "button",
+          "text": "관절 설정 저장",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabSave",
+            "params": []
+          },
+          "help": "관절 슬라이더에만 적용합니다."
+        },
+        {
+          "type": "button",
+          "text": "관절 설정 불러오기",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "LabLoad",
+            "params": []
+          },
+          "help": "관절 슬라이더에만 적용합니다."
+        },
+        {
+          "type": "section",
+          "text": "동작별 상대 강도"
+        },
+        {
+          "type": "switcher",
+          "text": "동작별 강도 적용",
+          "id": "bLabActions:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "전체 및 관절 강도에 한 번 적용합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "걷기 (%)",
+          "id": "iGainWalk:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "일반 달리기 (%)",
+          "id": "iGainRun:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "질주 (%)",
+          "id": "iGainSprint:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "급출발 (%)",
+          "id": "iGainLaunch:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "급정지 (%)",
+          "id": "iGainStop:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "좌우 이동 (%)",
+          "id": "iGainLateral:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "급반전 (%)",
+          "id": "iGainReverse:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "원형 질주 (%)",
+          "id": "iGainCircle:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "활주 진입 (%)",
+          "id": "iGainEntry:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "활주 유지 (%)",
+          "id": "iGainGlide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "기립 (%)",
+          "id": "iGainRise:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "조준 (%)",
+          "id": "iGainADS:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "사격 (%)",
+          "id": "iGainFire:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "재장전 (%)",
+          "id": "iGainReload:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 5
+          },
+          "help": "100%가 기본이며 합성 상한이 우선합니다. 기본값 100 %. [0-500]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset13",
+            "params": []
+          },
+          "help": "13 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "14. 이동 제어권 관리자",
+      "content": [
+        {
+          "type": "section",
+          "text": "이동 권한"
+        },
+        {
+          "type": "dropdown",
+          "text": "제어 방식",
+          "id": "iOwnershipMode:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "기존 (Legacy)",
+              "비교 (Shadow)",
+              "활주 관리 (Managed Slide)",
+              "전체 관리 (Managed Full)"
+            ]
+          },
+          "help": "메뉴 종료 후 기존 행동을 안전하게 마치면 적용됩니다. 기본값 전체 관리 (Managed Full)."
+        },
+        {
+          "type": "text",
+          "text": "기존 경로를 유지하거나 비교 모드로 두 방식을 대조합니다."
+        },
+        {
+          "type": "text",
+          "text": "활주 관리부터 추진을, 전체 관리에서는 질주와 이동도 관리합니다."
+        },
+        {
+          "type": "section",
+          "text": "공통 입력 버퍼"
+        },
+        {
+          "type": "text",
+          "text": "전체 관리 모드에서 일반 질주와 전술 질주 입력을 조절합니다."
+        },
+        {
+          "type": "switcher",
+          "text": "질주 입력 버퍼 사용",
+          "id": "bSprintBuffer:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "일반 질주와 전술 질주 입력을 전환 중에만 잠시 보존합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "질주 입력 보존 시간 (ms)",
+          "id": "iSprintBufferMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 10
+          },
+          "help": "정상 입력은 즉시 시작합니다. 0은 입력 보존을 끕니다. 기본값 150 ms. [0-500]"
+        },
+        {
+          "type": "slider",
+          "text": "전술 질주 입력 보존 시간 (ms)",
+          "id": "iTacticalBufferMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 500,
+            "step": 10
+          },
+          "help": "04에서 전술 질주를 켠 경우 적용합니다. 0은 입력 보존을 끕니다. 기본값 150 ms. [0-500]"
+        },
+        {
+          "type": "section",
+          "text": "질주 입력 및 재진입 설정"
+        },
+        {
+          "type": "switcher",
+          "text": "Shift 유지 중 재검증",
+          "id": "bSprintHoldRetry:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "전환이 끝나면 현재 질주 입력과 이동 조건을 다시 확인합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "빠른 질주 재진입",
+          "id": "bSprintRapid:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "이전 질주 종료가 확인되면 빠른 재입력을 처리합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "기립 후 재질주",
+          "id": "bSprintAfterSlide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "10의 질주 자동 복귀도 켜야 합니다. 기립 후 유지한 입력을 확인합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "재진입 진단 기록",
+          "id": "bSprintTrace:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "질주 입력과 재시도 결과를 기록합니다. 09의 로그를 켜세요. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "입력 상태 화면 표시",
+          "id": "bSprintHUD:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "3인칭에서 입력과 남은 시간을 표시합니다. 제어권 표시보다 우선합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "section",
+          "text": "입력 보존 시간 일괄 설정"
+        },
+        {
+          "type": "text",
+          "text": "두 질주에 함께 적용합니다. 시간은 위에서 개별 조절할 수 있습니다."
+        },
+        {
+          "type": "button",
+          "text": "끄기 (0 ms)",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SprintWindow0",
+            "params": []
+          },
+          "help": "입력 버퍼를 끄고 두 시간을 0ms로 설정합니다."
+        },
+        {
+          "type": "button",
+          "text": "빠른 반응 (100 ms)",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SprintWindow100",
+            "params": []
+          },
+          "help": "입력 버퍼를 켜고 두 시간을 100ms로 설정합니다."
+        },
+        {
+          "type": "button",
+          "text": "제작자 설정 (150 ms)",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SprintWindow150",
+            "params": []
+          },
+          "help": "입력 버퍼를 켜고 두 시간을 150ms로 설정합니다."
+        },
+        {
+          "type": "button",
+          "text": "여유 (200 ms)",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SprintWindow200",
+            "params": []
+          },
+          "help": "입력 버퍼를 켜고 두 시간을 200ms로 설정합니다."
+        },
+        {
+          "type": "button",
+          "text": "연장 (300 ms)",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SprintWindow300",
+            "params": []
+          },
+          "help": "입력 버퍼를 켜고 두 시간을 300ms로 설정합니다."
+        },
+        {
+          "type": "section",
+          "text": "상태 확인"
+        },
+        {
+          "type": "switcher",
+          "text": "이동 제어권 상태 표시",
+          "id": "bOwnershipHUD:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "3인칭에서 현재 행동과 이동 권한 및 복구 상태를 표시합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "비교 판정 차이 기록",
+          "id": "bOwnershipDiff:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "비교 모드에서 기존 방식과 관리자의 판정이 다를 때 기록합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "제어권 상세 진단 기록",
+          "id": "bLeaseTrace:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "제어권과 반환 과정을 기록합니다. 기본 로그를 켜세요. 기본값 꺼짐."
+        },
+        {
+          "type": "text",
+          "text": "11번 슬라이딩 복구 대시보드에서 감시 상태와 세대·세션을 확인하세요."
+        },
+        {
+          "type": "button",
+          "text": "현재 소유권 진단 저장",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SaveOwnership",
+            "params": []
+          },
+          "help": "현재 담당자와 차단 사유를 로그에 한 번 기록합니다."
+        },
+        {
+          "type": "section",
+          "text": "수동 복구"
+        },
+        {
+          "type": "text",
+          "text": "한 번에 하나만 선택한 뒤 메뉴를 닫으세요. 마지막 요청을 처리합니다."
+        },
+        {
+          "type": "button",
+          "text": "WOF 이동 상태 재검증",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "CheckMovement",
+            "params": []
+          },
+          "help": "안전할 때 질주와 활주 자격을 다시 검사합니다. 이전 입력은 재생하지 않습니다."
+        },
+        {
+          "type": "button",
+          "text": "활주 종료 후 수동 재검증",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ClearOwnedSlide",
+            "params": []
+          },
+          "help": "진행 중인 WOF 활주를 종료하고 하체 자세 정리 후 자격을 다시 확인합니다."
+        },
+        {
+          "type": "button",
+          "text": "UnifiedGraph 재검증",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "CheckSprint",
+            "params": []
+          },
+          "help": "다음 안전한 질주 진입 기회에 그래프 자격을 재확인합니다."
+        },
+        {
+          "type": "button",
+          "text": "WOF 이동 긴급 정리",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "ClearOwnedMovement",
+            "params": []
+          },
+          "help": "WOF가 맡은 이동만 정리합니다. 외부 모드와 엔진 행동은 유지합니다."
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset14",
+            "params": []
+          },
+          "help": "14 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "15. 동적 카메라 스튜디오",
+      "content": [
+        {
+          "type": "section",
+          "text": "기본 카메라"
+        },
+        {
+          "type": "switcher",
+          "text": "동적 카메라 사용",
+          "id": "bCam7Enable:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "3인칭에만 적용합니다. 이동과 신체 관성은 유지합니다. 기본값 켜짐."
+        },
+        {
+          "type": "dropdown",
+          "text": "동적 효과 프리셋",
+          "id": "iCam7Preset:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "바닐라",
+              "미세 50%",
+              "기준 100%",
+              "전술 150%",
+              "강화 200%",
+              "쇼케이스 300%",
+              "사용자 설정",
+              "익스트림 500%",
+              "실험 750%",
+              "최대 시험 1000%",
+              "동적 효과만 끄기"
+            ]
+          },
+          "help": "효과만 끄면 구도는 유지합니다. 바닐라는 모든 보정을 끕니다. 기본값 익스트림 500%."
+        },
+        {
+          "type": "slider",
+          "text": "사용자 전체 강도 (%)",
+          "id": "iCam7Custom:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 1000,
+            "step": 5
+          },
+          "help": "조절 시 사용자 설정으로 변경합니다. 0은 바닐라입니다. 기본값 500 %. [0-1000]",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "CustomCamera7",
+            "params": []
+          }
+        },
+        {
+          "type": "switcher",
+          "text": "기존 E7.1.1 300% 비교",
+          "id": "bCam7Legacy:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "켜면 구버전 카메라가 우선합니다. 끄면 현재 프리셋으로 돌아갑니다. 기본값 꺼짐."
+        },
+        {
+          "type": "button",
+          "text": "즉시 모든 보정 해제",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "StopCamera7",
+            "params": []
+          },
+          "help": "카메라 시험을 중단하고 위치와 화각 보정을 해제합니다."
+        },
+        {
+          "type": "section",
+          "text": "어깨 시점"
+        },
+        {
+          "type": "dropdown",
+          "text": "어깨 방향",
+          "id": "iCam7Shoulder:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "중앙",
+              "오른쪽",
+              "왼쪽"
+            ]
+          },
+          "help": "캐릭터를 기준으로 카메라가 위치할 쪽을 선택하세요. 기본값 오른쪽."
+        },
+        {
+          "type": "dropdown",
+          "text": "어깨 전환 키",
+          "id": "iCam7ShoulderKey:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "사용 안 함",
+              "H",
+              "J",
+              "K",
+              "N",
+              "O",
+              "P",
+              "U",
+              "Y",
+              "숫자패드 7",
+              "숫자패드 8",
+              "숫자패드 9"
+            ]
+          },
+          "help": "게임과 다른 모드에서 쓰지 않는 키를 고르세요. 기본값 사용 안 함."
+        },
+        {
+          "type": "switcher",
+          "text": "자동 어깨 전환 실험",
+          "id": "bCam7AutoShoulder:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "장애물에 의해 시점이 계속 눌릴 때 반대쪽을 시험합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "slider",
+          "text": "기본 거리 (%)",
+          "id": "iCam7BaseDistance:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 65,
+            "max": 140,
+            "step": 1
+          },
+          "help": "기존 게임 시점 거리에 적용할 배율입니다. 기본값 100 %. [65-140]"
+        },
+        {
+          "type": "slider",
+          "text": "기본 높이",
+          "id": "iCam7BaseHeight:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -25,
+            "max": 40,
+            "step": 1
+          },
+          "help": "게임 단위로 높이를 더합니다. 음수는 시점을 낮춥니다. 기본값 8. [-25-40]"
+        },
+        {
+          "type": "slider",
+          "text": "좌우 위치 배율 (%)",
+          "id": "iCam7BaseSide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "아래 수평 구도 목표에 적용할 배율입니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "section",
+          "text": "상태별 화면 구도"
+        },
+        {
+          "type": "text",
+          "text": "19번의 프리셋에 맞춰 조절합니다. 넓은 화면은 화면비 보정을 확인하세요."
+        },
+        {
+          "type": "slider",
+          "text": "탐색 좌우 (%)",
+          "id": "iCam7IdleSide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          "help": "화면 중앙에서 캐릭터까지의 목표 편차를 조절합니다. 기본값 8 %. [0-20]"
+        },
+        {
+          "type": "slider",
+          "text": "탐색 거리 (%)",
+          "id": "iCam7IdleDistance:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 65,
+            "max": 140,
+            "step": 1
+          },
+          "help": "기본 시점 거리에 적용할 배율입니다. 기본값 100 %. [65-140]"
+        },
+        {
+          "type": "slider",
+          "text": "무기 준비 좌우 (%)",
+          "id": "iCam7ReadySide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          "help": "화면 중앙에서 캐릭터까지의 목표 편차를 조절합니다. 기본값 12 %. [0-20]"
+        },
+        {
+          "type": "slider",
+          "text": "무기 준비 거리 (%)",
+          "id": "iCam7ReadyDistance:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 65,
+            "max": 140,
+            "step": 1
+          },
+          "help": "기본 시점 거리에 적용할 배율입니다. 기본값 95 %. [65-140]"
+        },
+        {
+          "type": "slider",
+          "text": "달리기 좌우 (%)",
+          "id": "iCam7RunSide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          "help": "화면 중앙에서 캐릭터까지의 목표 편차를 조절합니다. 기본값 10 %. [0-20]"
+        },
+        {
+          "type": "slider",
+          "text": "달리기 거리 (%)",
+          "id": "iCam7RunDistance:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 65,
+            "max": 140,
+            "step": 1
+          },
+          "help": "기본 시점 거리에 적용할 배율입니다. 기본값 105 %. [65-140]"
+        },
+        {
+          "type": "slider",
+          "text": "질주 좌우 (%)",
+          "id": "iCam7SprintSide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          "help": "화면 중앙에서 캐릭터까지의 목표 편차를 조절합니다. 기본값 9 %. [0-20]"
+        },
+        {
+          "type": "slider",
+          "text": "질주 거리 (%)",
+          "id": "iCam7SprintDistance:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 65,
+            "max": 140,
+            "step": 1
+          },
+          "help": "기본 시점 거리에 적용할 배율입니다. 기본값 115 %. [65-140]"
+        },
+        {
+          "type": "slider",
+          "text": "전술 질주 좌우 (%)",
+          "id": "iCam7TacticalSide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          "help": "화면 중앙에서 캐릭터까지의 목표 편차를 조절합니다. 기본값 8 %. [0-20]"
+        },
+        {
+          "type": "slider",
+          "text": "전술 질주 거리 (%)",
+          "id": "iCam7TacticalDistance:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 65,
+            "max": 140,
+            "step": 1
+          },
+          "help": "기본 시점 거리에 적용할 배율입니다. 기본값 120 %. [65-140]"
+        },
+        {
+          "type": "section",
+          "text": "상태 표시"
+        },
+        {
+          "type": "switcher",
+          "text": "실시간 진단 표시",
+          "id": "bCam7HUD:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "카메라 관측 단계와 최근 적용값을 표시합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "상세 카메라 기록",
+          "id": "bCam7Detail:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "09번 로그 기록과 함께 사용합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "text",
+          "text": "16 검증 · 17 이동 · 18 전투 · 19 구도 · 20 조준 · 21 보정"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset15",
+            "params": []
+          },
+          "help": "15 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "16. 카메라 위치 검증",
+      "content": [
+        {
+          "type": "text",
+          "text": "15번에서 카메라와 프리셋을 켠 뒤 3인칭에서 정지하세요."
+        },
+        {
+          "type": "text",
+          "text": "한 가지 시험을 선택하고 메뉴를 닫으세요. 마지막 요청만 실행합니다."
+        },
+        {
+          "type": "section",
+          "text": "정지 상태 시험"
+        },
+        {
+          "type": "button",
+          "text": "전체 자동 시험",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "CameraProofAll",
+            "params": []
+          },
+          "help": "좌우, 높이, 거리 순서로 시험합니다. 각 시험 후 기준 위치로 복귀합니다."
+        },
+        {
+          "type": "button",
+          "text": "A. 좌우 위치",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "CameraProofA",
+            "params": []
+          },
+          "help": "왼쪽으로 이동한 뒤 중앙으로 복귀하고 오른쪽을 시험합니다."
+        },
+        {
+          "type": "button",
+          "text": "B. 높이",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "CameraProofB",
+            "params": []
+          },
+          "help": "기준 높이에서 오른 뒤 아래로 내려갔다가 복귀합니다."
+        },
+        {
+          "type": "button",
+          "text": "C. 거리",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "CameraProofC",
+            "params": []
+          },
+          "help": "기본 거리에서 멀어졌다가 가까워진 뒤 복귀합니다."
+        },
+        {
+          "type": "button",
+          "text": "시험 취소 및 복귀",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "CameraProofCancel",
+            "params": []
+          },
+          "help": "시험을 중단하고 15번의 카메라 설정으로 돌아갑니다."
+        },
+        {
+          "type": "section",
+          "text": "프리셋 자동 비교"
+        },
+        {
+          "type": "button",
+          "text": "강도 자동 비교",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "CameraProofCompare",
+            "params": []
+          },
+          "help": "끄기, 100, 200, 300, 500%와 사용자 강도를 차례로 시험합니다."
+        },
+        {
+          "type": "section",
+          "text": "위치 보정 상한"
+        },
+        {
+          "type": "text",
+          "text": "게임 단위입니다. 벽 근처에서는 실제 보정량이 더 작을 수 있습니다."
+        },
+        {
+          "type": "slider",
+          "text": "좌우 최대 보정",
+          "id": "iCam7LimitX:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 150,
+            "step": 1
+          },
+          "help": "강도와 별개로 이 축의 최대 이동량을 제한합니다. 기본값 118. [0-150]"
+        },
+        {
+          "type": "slider",
+          "text": "전후 최대 보정",
+          "id": "iCam7LimitY:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 145,
+            "step": 1
+          },
+          "help": "강도와 별개로 이 축의 최대 이동량을 제한합니다. 기본값 112. [0-145]"
+        },
+        {
+          "type": "slider",
+          "text": "수직 최대 보정",
+          "id": "iCam7LimitZ:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 70,
+            "step": 1
+          },
+          "help": "강도와 별개로 이 축의 최대 이동량을 제한합니다. 기본값 52. [0-70]"
+        },
+        {
+          "type": "switcher",
+          "text": "추가 충돌 보호",
+          "id": "bCam7Collision:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "벽 근처에서 보정을 더 줄입니다. 엔진 충돌은 항상 유지됩니다. 기본값 켜짐."
+        },
+        {
+          "type": "text",
+          "text": "검증 결과는 09번 로그와 15번 상세 카메라 기록을 켜고 확인하세요."
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset16",
+            "params": []
+          },
+          "help": "16 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "17. 이동 관성과 리듬",
+      "content": [
+        {
+          "type": "section",
+          "text": "이동 관성"
+        },
+        {
+          "type": "slider",
+          "text": "좌우 추적 (%)",
+          "id": "iCam7Side:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "전후 추적 (%)",
+          "id": "iCam7Forward:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "수직 추적 (%)",
+          "id": "iCam7Vertical:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "가속 반응 (%)",
+          "id": "iCam7Accel:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "감속 반응 (%)",
+          "id": "iCam7Stop:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "급정지 반동 (%)",
+          "id": "iCam7Rebound:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "방향 전환 (%)",
+          "id": "iCam7Turn:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "이동 거리 변화 (%)",
+          "id": "iCam7Distance:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "section",
+          "text": "복귀 곡선"
+        },
+        {
+          "type": "dropdown",
+          "text": "관성 모델",
+          "id": "iCam7Model:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "지수 감쇠",
+              "임계 감쇠",
+              "약한 반동"
+            ]
+          },
+          "help": "정지 목표를 추적할 때 사용하는 보간 방식입니다. 기본값 임계 감쇠."
+        },
+        {
+          "type": "slider",
+          "text": "수평 복귀 (ms)",
+          "id": "iCam7HorizontalMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 100,
+            "max": 600,
+            "step": 5
+          },
+          "help": "기준 복귀 시간입니다. 선택한 프리셋과 무기 무게에 따라 달라집니다. 기본값 280 ms. [100-600]"
+        },
+        {
+          "type": "slider",
+          "text": "수직 복귀 (ms)",
+          "id": "iCam7VerticalMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 100,
+            "max": 600,
+            "step": 5
+          },
+          "help": "기준 복귀 시간입니다. 선택한 프리셋과 무기 무게에 따라 달라집니다. 기본값 235 ms. [100-600]"
+        },
+        {
+          "type": "slider",
+          "text": "거리 복귀 (ms)",
+          "id": "iCam7DepthMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 100,
+            "max": 600,
+            "step": 5
+          },
+          "help": "기준 복귀 시간입니다. 선택한 프리셋과 무기 무게에 따라 달라집니다. 기본값 300 ms. [100-600]"
+        },
+        {
+          "type": "slider",
+          "text": "급정지 복귀 (ms)",
+          "id": "iCam7StopMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 100,
+            "max": 600,
+            "step": 5
+          },
+          "help": "기준 복귀 시간입니다. 선택한 프리셋과 무기 무게에 따라 달라집니다. 기본값 220 ms. [100-600]"
+        },
+        {
+          "type": "section",
+          "text": "움직임 연출"
+        },
+        {
+          "type": "slider",
+          "text": "걷기 진폭 (%)",
+          "id": "iCam7WalkBob:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 55 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "달리기 진폭 (%)",
+          "id": "iCam7Bob:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 65 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "질주 진폭 (%)",
+          "id": "iCam7SprintBob:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 85 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "전술 질주 진폭 (%)",
+          "id": "iCam7TacticalBob:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "골반 연동 (%)",
+          "id": "iCam7Pelvis:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "착지 반응 (%)",
+          "id": "iCam7Landing:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "보행 주기 (%)",
+          "id": "iCam7Period:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 60,
+            "max": 180,
+            "step": 5
+          },
+          "help": "기준 주기 대비 리듬 길이입니다. 값이 클수록 느려집니다. 기본값 100 %. [60-180]"
+        },
+        {
+          "type": "text",
+          "text": "Roll 보정은 회전 경로 검증 전까지 화면에 적용되지 않습니다."
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset17",
+            "params": []
+          },
+          "help": "17 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "18. 전투와 슬라이딩",
+      "content": [
+        {
+          "type": "section",
+          "text": "전투 카메라"
+        },
+        {
+          "type": "text",
+          "text": "조준 시점과 관성 감쇠는 20번에서 조절하세요."
+        },
+        {
+          "type": "slider",
+          "text": "재장전 중 반응 (%)",
+          "id": "iCam7Reload:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "switcher",
+          "text": "무기 무게 반영",
+          "id": "bCam7Weight:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "실제 개조 후 무게로 반응을 조절합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "무기 무게 영향 (%)",
+          "id": "iCam7WeightInfluence:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 5
+          },
+          "help": "무기 무게에 따른 반응 차이를 조절합니다. 기본값 100 %. [0-100]"
+        },
+        {
+          "type": "section",
+          "text": "무기별 반응 강도"
+        },
+        {
+          "type": "text",
+          "text": "기본 및 미분류에는 무기 수납 상태도 포함됩니다."
+        },
+        {
+          "type": "slider",
+          "text": "기본 및 미분류 (%)",
+          "id": "iCam7GainGeneral:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "무기 무게 반영을 켜고 이 분류의 카메라 반응을 조절하세요. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "권총 (%)",
+          "id": "iCam7GainPistol:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "무기 무게 반영을 켜고 이 분류의 카메라 반응을 조절하세요. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "기관단총 (%)",
+          "id": "iCam7GainSMG:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "무기 무게 반영을 켜고 이 분류의 카메라 반응을 조절하세요. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "소총 (%)",
+          "id": "iCam7GainRifle:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "무기 무게 반영을 켜고 이 분류의 카메라 반응을 조절하세요. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "산탄총 (%)",
+          "id": "iCam7GainShotgun:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "무기 무게 반영을 켜고 이 분류의 카메라 반응을 조절하세요. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "저격소총 (%)",
+          "id": "iCam7GainSniper:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "무기 무게 반영을 켜고 이 분류의 카메라 반응을 조절하세요. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "중화기 (%)",
+          "id": "iCam7GainHeavy:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "무기 무게 반영을 켜고 이 분류의 카메라 반응을 조절하세요. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "section",
+          "text": "슬라이딩 카메라"
+        },
+        {
+          "type": "switcher",
+          "text": "슬라이딩 카메라",
+          "id": "bCam7Slide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "실제 슬라이딩 진행률에 따라 하강하고 기립합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "활주 좌우 (%)",
+          "id": "iCam7SlideSide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          "help": "화면 중앙에서 캐릭터까지의 목표 편차를 조절합니다. 기본값 10 %. [0-20]"
+        },
+        {
+          "type": "slider",
+          "text": "활주 거리 (%)",
+          "id": "iCam7SlideDistance:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 65,
+            "max": 140,
+            "step": 1
+          },
+          "help": "기본 시점 거리에 적용할 배율입니다. 기본값 115 %. [65-140]"
+        },
+        {
+          "type": "slider",
+          "text": "진입 하강량",
+          "id": "iCam7SlideDrop:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 55,
+            "step": 1
+          },
+          "help": "게임 단위로 활주 중 하강량을 설정합니다. 기본값 26. [0-55]"
+        },
+        {
+          "type": "slider",
+          "text": "하강 지연 (ms)",
+          "id": "iCam7SlideDelay:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 250,
+            "step": 5
+          },
+          "help": "해당 단계의 카메라 반응을 늦춥니다. 기본값 70 ms. [0-250]"
+        },
+        {
+          "type": "slider",
+          "text": "기립 지연 (ms)",
+          "id": "iCam7RiseDelay:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 250,
+            "step": 5
+          },
+          "help": "해당 단계의 카메라 반응을 늦춥니다. 기본값 100 ms. [0-250]"
+        },
+        {
+          "type": "slider",
+          "text": "측면 관성 (%)",
+          "id": "iCam7SlideSideLag:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "활주 중 안정성 (%)",
+          "id": "iCam7SlideStability:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 5
+          },
+          "help": "높을수록 활주 중 흔들림을 줄입니다. 기본값 65 %. [0-100]"
+        },
+        {
+          "type": "slider",
+          "text": "기립 추적 (%)",
+          "id": "iCam7Rise:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "기립 반동 (%)",
+          "id": "iCam7RiseBounce:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "0으로 끄거나 동작별 보정 강도를 조절합니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "section",
+          "text": "동적 화각 실험"
+        },
+        {
+          "type": "switcher",
+          "text": "동적 화각 사용",
+          "id": "bCam7FOV:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "기본은 꺼짐입니다. 조준 중에는 기존 화각을 유지합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "text",
+          "text": "수치는 각도의 10배입니다. 예를 들어 40은 4도입니다."
+        },
+        {
+          "type": "slider",
+          "text": "달리기 추가 화각",
+          "id": "iCam7FOVRun:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 60,
+            "step": 1
+          },
+          "help": "원래 화각에 더하는 값입니다. 0이면 이 동작에서 끕니다. 기본값 15. [0-60]"
+        },
+        {
+          "type": "slider",
+          "text": "질주 추가 화각",
+          "id": "iCam7FOVSprint:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 70,
+            "step": 1
+          },
+          "help": "원래 화각에 더하는 값입니다. 0이면 이 동작에서 끕니다. 기본값 40. [0-70]"
+        },
+        {
+          "type": "slider",
+          "text": "전술 질주 추가 화각",
+          "id": "iCam7FOVTactical:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 70,
+            "step": 1
+          },
+          "help": "원래 화각에 더하는 값입니다. 0이면 이 동작에서 끕니다. 기본값 55. [0-70]"
+        },
+        {
+          "type": "slider",
+          "text": "슬라이딩 추가 화각",
+          "id": "iCam7FOVSlide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 70,
+            "step": 1
+          },
+          "help": "원래 화각에 더하는 값입니다. 0이면 이 동작에서 끕니다. 기본값 30. [0-70]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset18",
+            "params": []
+          },
+          "help": "18 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "19. 카메라 구도 스튜디오",
+      "content": [
+        {
+          "type": "section",
+          "text": "기본 화면 구도"
+        },
+        {
+          "type": "dropdown",
+          "text": "구도 프리셋",
+          "id": "iCam7Composition:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "바닐라",
+              "바닐라+",
+              "BO6 기준",
+              "BO6 전술",
+              "BO6 시네마틱",
+              "쇼케이스",
+              "익스트림",
+              "사용자 설정",
+              "MWII 기준"
+            ]
+          },
+          "help": "바닐라는 원본, 바닐라+는 원본에 관성을 더합니다. 직접 조절은 사용자 설정을 선택하세요. 기본값 MWII 기준."
+        },
+        {
+          "type": "slider",
+          "text": "캐릭터 크기 (%)",
+          "id": "iCam7CharScale:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 75,
+            "max": 125,
+            "step": 1
+          },
+          "help": "높이면 인물이 크게 보이고 낮추면 주변이 넓게 보입니다. 조준은 20번에서 조절하세요. 기본값 100 %. [75-125]"
+        },
+        {
+          "type": "switcher",
+          "text": "화면비 자동 보정",
+          "id": "bCam7AspectAuto:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "켜면 넓은 화면에서도 높이를 기준으로 16대9 구도를 유지합니다. 끄면 전체 폭을 씁니다. 기본값 켜짐."
+        },
+        {
+          "type": "section",
+          "text": "구도와 관성 분리"
+        },
+        {
+          "type": "text",
+          "text": "15번에서 어깨 방향, 기본 거리, 높이, 좌우 위치를 조절하세요."
+        },
+        {
+          "type": "text",
+          "text": "15번의 동적 효과 강도는 기본 거리와 조준 배율을 바꾸지 않습니다."
+        },
+        {
+          "type": "text",
+          "text": "17 이동 관성 · 18 슬라이딩 · 20 조준 구도 · 21 보정 및 비교"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset19",
+            "params": []
+          },
+          "help": "19 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "20. 조준 구도",
+      "content": [
+        {
+          "type": "section",
+          "text": "어깨너머 조준"
+        },
+        {
+          "type": "dropdown",
+          "text": "조준 구도 프리셋",
+          "id": "iCam7ADSComposition:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "바닐라",
+              "WOF 기준",
+              "WOF 전술",
+              "사용자 설정"
+            ]
+          },
+          "help": "바닐라는 게임에 조준을 맡깁니다. 사용자 설정은 아래 거리와 높이, 좌우 값을 씁니다. 기본값 WOF 전술."
+        },
+        {
+          "type": "text",
+          "text": "조준경과 외부 특수 시점에서는 기존 카메라가 우선합니다."
+        },
+        {
+          "type": "slider",
+          "text": "조준 최소 거리",
+          "id": "iCam7ADSMin:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 45,
+            "max": 220,
+            "step": 1
+          },
+          "help": "높이면 덜 접근합니다. 보호를 켜면 최소 90, 끄면 최소 60입니다. 벽 충돌이 우선합니다. 기본값 100. [45-220]"
+        },
+        {
+          "type": "slider",
+          "text": "조준 확대량 (%)",
+          "id": "iCam7ADSZoom:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 80,
+            "max": 120,
+            "step": 1
+          },
+          "help": "높일수록 인물이 커집니다. 조준 화각은 유지하며 안전 거리에서 멈춥니다. 기본값 100 %. [80-120]"
+        },
+        {
+          "type": "slider",
+          "text": "조준 진입 시간 (ms)",
+          "id": "iCam7ADSIn:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 50,
+            "max": 600,
+            "step": 10
+          },
+          "help": "줄이면 조준 구도로 빨리 바뀝니다. 마우스 회전에는 영향을 주지 않습니다. 기본값 180 ms. [50-600]"
+        },
+        {
+          "type": "slider",
+          "text": "조준 해제 시간 (ms)",
+          "id": "iCam7ADSOut:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 50,
+            "max": 600,
+            "step": 10
+          },
+          "help": "늘리면 조준 해제 후 이동 구도로 천천히 복귀합니다. 기본값 240 ms. [50-600]"
+        },
+        {
+          "type": "slider",
+          "text": "조준 관성 감쇠 (%)",
+          "id": "iCam7ADS:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 80,
+            "max": 100,
+            "step": 5
+          },
+          "help": "높이면 조준이 안정됩니다. 90%는 관성 10%를 남기고 100%는 모두 줄입니다. 기본값 90 %. [80-100]"
+        },
+        {
+          "type": "switcher",
+          "text": "인물 가시성 보호",
+          "id": "bCam7FramingGuard:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "유효한 투영값으로 구도를 점검합니다. 꺼도 기본 안전 제한은 유지됩니다. 기본값 켜짐."
+        },
+        {
+          "type": "section",
+          "text": "사용자 설정 전용"
+        },
+        {
+          "type": "slider",
+          "text": "조준 기본 거리 (%)",
+          "id": "iCam7ADSDistance:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 65,
+            "max": 115,
+            "step": 1
+          },
+          "help": "높이면 조준 시 인물이 작아집니다. 낮춰도 안전 거리보다 가까워지지 않습니다. 기본값 80 %. [65-115]"
+        },
+        {
+          "type": "slider",
+          "text": "조준 좌우 위치 (%)",
+          "id": "iCam7ADSSide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          "help": "높일수록 인물이 중앙에서 멀어집니다. 어깨 방향은 15번에서 고르세요. 기본값 16 %. [0-20]"
+        },
+        {
+          "type": "slider",
+          "text": "조준 높이",
+          "id": "iCam7ADSHeight:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -25,
+            "max": 35,
+            "step": 1
+          },
+          "help": "양수는 조준 시점을 높이고 음수는 낮춥니다. 게임 단위입니다. 기본값 0. [-25-35]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset20",
+            "params": []
+          },
+          "help": "20 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "21. 자동 보정과 진단",
+      "content": [
+        {
+          "type": "section",
+          "text": "화면 투영 보정"
+        },
+        {
+          "type": "switcher",
+          "text": "화면 구도 자동 보정",
+          "id": "bCam7Calibrate:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "정지 상태에서 렌즈와 관절 투영이 확인될 때만 구도를 미세 조정합니다. 기본값 꺼짐."
+        },
+        {
+          "type": "switcher",
+          "text": "머리 위치 반영",
+          "id": "bCam7CorrectHead:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "자동 보정 시 머리의 화면 위치를 기준에 포함합니다. 기본값 켜짐."
+        },
+        {
+          "type": "switcher",
+          "text": "어깨 위치 반영",
+          "id": "bCam7CorrectShoulder:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "자동 보정 시 양쪽 어깨의 중심을 기준에 포함합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "최대 보정량",
+          "id": "iCam7CorrectionMax:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          "help": "자동 보정의 최대 이동량입니다. 줄이면 인물의 동작을 덜 따라갑니다. 기본값 6. [0-20]"
+        },
+        {
+          "type": "slider",
+          "text": "보정 반응 시간 (ms)",
+          "id": "iCam7CorrectionMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 100,
+            "max": 900,
+            "step": 10
+          },
+          "help": "높이면 구도를 천천히 조절해 짧은 움직임에 덜 흔들립니다. 기본값 350 ms. [100-900]"
+        },
+        {
+          "type": "slider",
+          "text": "보정 무시 범위 (%)",
+          "id": "iCam7Deadzone:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 10,
+            "step": 1
+          },
+          "help": "화면 높이 대비 오차가 이 값보다 작으면 따라가지 않습니다. 높이면 더 안정적입니다. 기본값 2 %. [0-10]"
+        },
+        {
+          "type": "section",
+          "text": "구도 진단"
+        },
+        {
+          "type": "switcher",
+          "text": "화면 투영 좌표 표시",
+          "id": "bCam7CompositionHUD:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "목표와 투영 좌표, 오차, 거리, 화각을 표시합니다. 물결표는 추정값입니다. 기본값 꺼짐."
+        },
+        {
+          "type": "button",
+          "text": "구도 자동 비교",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "CameraProofFraming",
+            "params": []
+          },
+          "help": "원본, MWII 기준, BO6 기준, 현재 구도를 각 5초간 비교합니다. 16번에서 취소하세요."
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset21",
+            "params": []
+          },
+          "help": "21 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "22. 카메라 자동 보정",
+      "content": [
+        {
+          "type": "section",
+          "text": "영상 기반 프리셋"
+        },
+        {
+          "type": "dropdown",
+          "text": "구도와 움직임",
+          "id": "iCam7Look74:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "19번 구도 사용",
+              "MWII_Reference",
+              "MWII_AutoCalibrated_01",
+              "MWII_Enhanced",
+              "BO6_Reference",
+              "BO6_AutoCalibrated_01",
+              "BO6_Enhanced",
+              "WOF Signature Camera · 실험"
+            ]
+          },
+          "help": "선택 후 19번에서 구도만 다시 바꿀 수 있습니다. 강도는 15번에서 조절합니다. 기본값 MWII_Reference.",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SelectLook8",
+            "params": []
+          }
+        },
+        {
+          "type": "text",
+          "text": "15번의 카메라와 19번의 구도를 켜고 구버전 비교를 끄세요."
+        },
+        {
+          "type": "button",
+          "text": "기준 ↔ 자동 보정",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "CompareAuto74",
+            "params": []
+          },
+          "help": "선택한 계열의 기준값과 자동 보정값을 번갈아 적용합니다."
+        },
+        {
+          "type": "button",
+          "text": "WOF 추천 카메라 시험",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Signature74",
+            "params": []
+          },
+          "help": "MWII 전투 구도와 BO6 기동 효과를 결합한 실험 프리셋입니다."
+        },
+        {
+          "type": "section",
+          "text": "조준 전환"
+        },
+        {
+          "type": "switcher",
+          "text": "조준 시 어깨 방향 유지",
+          "id": "bCam7PreventCenter:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "조준 전환 중 머리 중앙을 지나지 않도록 같은 쪽 어깨를 유지합니다. 기본값 켜짐."
+        },
+        {
+          "type": "slider",
+          "text": "조준 중 미세 움직임 (%)",
+          "id": "iCam7ADSMicro:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 5
+          },
+          "help": "조준 중 미세 움직임입니다. 100은 평소의 최대 15%, 0은 꺼짐입니다. 기본값 100 %. [0-100]"
+        },
+        {
+          "type": "section",
+          "text": "카메라 설정 보관"
+        },
+        {
+          "type": "text",
+          "text": "한 칸에 저장합니다. 백업이나 복원 후 메뉴를 닫고 다시 여세요."
+        },
+        {
+          "type": "button",
+          "text": "설정 백업 및 내보내기",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "SaveCamera74",
+            "params": []
+          },
+          "help": "현재 카메라 설정을 사용자 INI의 Store74 항목에 덮어씁니다."
+        },
+        {
+          "type": "button",
+          "text": "이전 설정 복원",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "RestoreCamera74",
+            "params": []
+          },
+          "help": "저장된 카메라 설정이 있으면 불러옵니다. 신체 관성은 유지됩니다."
+        },
+        {
+          "type": "button",
+          "text": "카메라 전체 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "DefaultsCamera74",
+            "params": []
+          },
+          "help": "15~27번을 기본값으로 복원합니다. 보관한 설정은 유지됩니다."
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset22",
+            "params": []
+          },
+          "help": "22 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "23. 미세 움직임과 무게",
+      "content": [
+        {
+          "type": "section",
+          "text": "신체 리듬과 충격"
+        },
+        {
+          "type": "slider",
+          "text": "정지 호흡 (%)",
+          "id": "iCam7Breath:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "가만히 서 있을 때의 미세한 움직임 강도입니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "좌우 리듬 (%)",
+          "id": "iCam7MicroSide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "걸음에 맞춰 좌우로 흔들리는 폭 강도입니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "수직 리듬 (%)",
+          "id": "iCam7MicroUp:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "달릴 때 위아래로 움직이는 폭 강도입니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "발 디딤 충격 (%)",
+          "id": "iCam7FootImpulse:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "발을 디딜 때 짧게 전해지는 충격 강도입니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "충격 복귀 시간 (ms)",
+          "id": "iCam7ImpactMs:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 50,
+            "max": 500,
+            "step": 10
+          },
+          "help": "늘리면 충격 후의 잔여 움직임이 오래 남습니다. 기본값 150 ms. [50-500]"
+        },
+        {
+          "type": "text",
+          "text": "걸음은 17번, 무게는 18번, 사격 충격은 26번에서 조절합니다."
+        },
+        {
+          "type": "section",
+          "text": "장착 무게의 영향"
+        },
+        {
+          "type": "text",
+          "text": "18번에서 무게 반영을 켜세요. 0이면 해당 무게 차이만 끕니다."
+        },
+        {
+          "type": "slider",
+          "text": "스프링 속도 (%)",
+          "id": "iCam7MassFrequency:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 무기 무게에 따른 스프링 속도 차이가 커집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "감쇠 (%)",
+          "id": "iCam7MassDamping:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 무기 무게에 따른 잔여 진동 차이가 커집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "위치 지연 (%)",
+          "id": "iCam7MassLag:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 무기 무게에 따른 위치 추적 지연 차이가 커집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "가속 반응 (%)",
+          "id": "iCam7MassAccel:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 무기 무게에 따른 가속 시 후퇴량 차이가 커집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "감속 반응 (%)",
+          "id": "iCam7MassStop:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 무기 무게에 따른 제동 시 전진량 차이가 커집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "급반전 관성 (%)",
+          "id": "iCam7MassTurn:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 무기 무게에 따른 급반전 관성 차이가 커집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "발 디딤 충격 (%)",
+          "id": "iCam7MassFoot:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 무기 무게에 따른 발을 디딜 때의 충격 차이가 커집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "복귀 시간 (%)",
+          "id": "iCam7MassRecovery:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 무기 무게에 따른 원위치 복귀 시간 차이가 커집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset23",
+            "params": []
+          },
+          "help": "23 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "24. 관절 카메라 실험실",
+      "content": [
+        {
+          "type": "section",
+          "text": "실제 관절 움직임"
+        },
+        {
+          "type": "dropdown",
+          "text": "관절 반영 프리셋",
+          "id": "iCam7BonePreset:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "끄기",
+              "미세 5%",
+              "자연 10%",
+              "동적 20%",
+              "쇼케이스 35%",
+              "익스트림 50%"
+            ]
+          },
+          "help": "높이면 실제 자세 변화가 더 크게 전해집니다. 끄면 관절 반영만 중지합니다. 기본값 익스트림 50%."
+        },
+        {
+          "type": "dropdown",
+          "text": "A/B 비교",
+          "id": "iCam7BoneMode:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "A 기본 구도",
+              "B 동적 효과",
+              "C 관절",
+              "D 동적 효과 + 관절"
+            ]
+          },
+          "help": "C와 D는 위 프리셋을 켜세요. 기본 구도와 신체 관성은 유지됩니다. 기본값 D 동적 효과 + 관절."
+        },
+        {
+          "type": "button",
+          "text": "관절 반영 즉시 해제",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "StopBones74",
+            "params": []
+          },
+          "help": "관절 반영만 끕니다. A/B 비교 선택과 동적 효과 설정은 유지합니다."
+        },
+        {
+          "type": "slider",
+          "text": "전체 관절 강도 (%)",
+          "id": "iCam7BoneGain:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "모든 관절의 영향 강도입니다. 0이면 꺼집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "수평 움직임 (%)",
+          "id": "iCam7BoneX:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "어깨 방향으로 움직이는 폭 강도입니다. 0이면 꺼집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "전후 움직임 (%)",
+          "id": "iCam7BoneY:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "앞뒤로 움직이는 폭 강도입니다. 0이면 꺼집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "수직 움직임 (%)",
+          "id": "iCam7BoneZ:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "위아래로 움직이는 폭 강도입니다. 0이면 꺼집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "회전 반영 (%)",
+          "id": "iCam7BoneRotate:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "관절의 회전에 따른 위치 변화 강도입니다. 0이면 꺼집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "보행 리듬 반영 (%)",
+          "id": "iCam7BoneRhythm:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "걸음의 반복 움직임 강도입니다. 0이면 꺼집니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "조준 감쇠 (%)",
+          "id": "iCam7BoneADS:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 5
+          },
+          "help": "조준 중 관절 반영을 줄입니다. 0은 평소의 최대 15%, 100은 꺼짐입니다. 기본값 100 %. [0-100]"
+        },
+        {
+          "type": "slider",
+          "text": "고주파 필터 (%)",
+          "id": "iCam7BoneFilter:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 5
+          },
+          "help": "높이면 빠른 떨림이 줄고 짧은 동작도 부드러워집니다. 기본값 50 %. [0-100]"
+        },
+        {
+          "type": "slider",
+          "text": "위치 변화 상한",
+          "id": "iCam7BoneLimit:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 80,
+            "step": 1
+          },
+          "help": "게임 단위의 10배로 표시합니다. 30은 최대 3단위입니다. 기본값 30. [0-80]"
+        },
+        {
+          "type": "slider",
+          "text": "기울기 계산 상한",
+          "id": "iCam7BoneRoll:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 15,
+            "step": 1
+          },
+          "help": "0.1도 단위입니다. 계산 결과만 제한하며 실제 화면을 기울이지 않습니다. 기본값 5. [0-15]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset24",
+            "params": []
+          },
+          "help": "24 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "25. 관절별 카메라",
+      "content": [
+        {
+          "type": "text",
+          "text": "24번에서 관절 반영을 켜세요. 신체 애니메이션은 변하지 않습니다."
+        },
+        {
+          "type": "section",
+          "text": "골반"
+        },
+        {
+          "type": "slider",
+          "text": "골반 위치 (%)",
+          "id": "iCam7BonePosPelvis:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "해당 관절의 위치 변화가 카메라에 더 많이 전해집니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "골반 회전 (%)",
+          "id": "iCam7BoneRotPelvis:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 관절의 회전에 대한 반응을 키웁니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "section",
+          "text": "척추 1"
+        },
+        {
+          "type": "slider",
+          "text": "척추 1 위치 (%)",
+          "id": "iCam7BonePosSpine1:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "해당 관절의 위치 변화가 카메라에 더 많이 전해집니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "척추 1 회전 (%)",
+          "id": "iCam7BoneRotSpine1:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 관절의 회전에 대한 반응을 키웁니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "section",
+          "text": "척추 2"
+        },
+        {
+          "type": "slider",
+          "text": "척추 2 위치 (%)",
+          "id": "iCam7BonePosSpine2:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "해당 관절의 위치 변화가 카메라에 더 많이 전해집니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "척추 2 회전 (%)",
+          "id": "iCam7BoneRotSpine2:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 관절의 회전에 대한 반응을 키웁니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "section",
+          "text": "목"
+        },
+        {
+          "type": "slider",
+          "text": "목 위치 (%)",
+          "id": "iCam7BonePosNeck:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "해당 관절의 위치 변화가 카메라에 더 많이 전해집니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "목 회전 (%)",
+          "id": "iCam7BoneRotNeck:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 관절의 회전에 대한 반응을 키웁니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "section",
+          "text": "왼쪽 쇄골"
+        },
+        {
+          "type": "slider",
+          "text": "왼쪽 쇄골 위치 (%)",
+          "id": "iCam7BonePosLeft:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "해당 관절의 위치 변화가 카메라에 더 많이 전해집니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "왼쪽 쇄골 회전 (%)",
+          "id": "iCam7BoneRotLeft:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 관절의 회전에 대한 반응을 키웁니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "section",
+          "text": "오른쪽 쇄골"
+        },
+        {
+          "type": "slider",
+          "text": "오른쪽 쇄골 위치 (%)",
+          "id": "iCam7BonePosRight:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "해당 관절의 위치 변화가 카메라에 더 많이 전해집니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "오른쪽 쇄골 회전 (%)",
+          "id": "iCam7BoneRotRight:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 관절의 회전에 대한 반응을 키웁니다. 0이면 끕니다. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset25",
+            "params": []
+          },
+          "help": "25 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "26. 사격 카메라 실험실",
+      "content": [
+        {
+          "type": "section",
+          "text": "발사 충격"
+        },
+        {
+          "type": "text",
+          "text": "메뉴를 닫으면 적용됩니다. 22번에서 카메라 설정을 백업할 수 있습니다."
+        },
+        {
+          "type": "switcher",
+          "text": "사격 카메라 활성화",
+          "id": "bCam7GunEnable:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "끄면 발사 시 카메라 충격이 사라집니다. 총기 자체의 반동은 유지됩니다. 기본값 켜짐."
+        },
+        {
+          "type": "dropdown",
+          "text": "사격 프리셋",
+          "id": "iCam7GunPreset:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "끄기",
+              "전술",
+              "MWII",
+              "BO6",
+              "강한 충격",
+              "WOF 시그니처",
+              "사용자 설정",
+              "이전 E7.4"
+            ]
+          },
+          "help": "전술은 차분하고 강한 충격은 묵직합니다. 이전 모드는 E7.4와 비교할 때 쓰세요. 기본값 강한 충격."
+        },
+        {
+          "type": "slider",
+          "text": "전체 사격 충격 강도 (%)",
+          "id": "iCam7ShotImpulse:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 발사 시 카메라가 더 크게 움직입니다. 0이면 사격 충격을 끕니다. 기본값 200 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "수직 반동 (%)",
+          "id": "iCam7GunVertical:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 발사 순간 카메라가 위로 더 크게 들립니다. 기본값 95 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "후방 충격 (%)",
+          "id": "iCam7GunBack:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 사격할 때 카메라가 뒤로 더 밀립니다. 기본값 160 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "좌우 진동 (%)",
+          "id": "iCam7GunSide:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 좌우 움직임이 커집니다. 화면을 안정시키려면 낮추세요. 기본값 100 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "기울기 계산 강도 (%)",
+          "id": "iCam7GunRoll:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 기울기 계산값이 커집니다. 실제 화면은 기울이지 않습니다. 기본값 120 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "충격 흡수 강도 (%)",
+          "id": "iCam7GunAbsorb:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 사격 충격을 더 흡수합니다. 반동을 강조하려면 낮추세요. 기본값 95 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "원점 복귀 속도 (%)",
+          "id": "iCam7GunReturn:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 25,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 사격 후 카메라가 더 빨리 원래 구도로 돌아갑니다. 기본값 90 %. [25-200]"
+        },
+        {
+          "type": "slider",
+          "text": "하향 반동 허용 상한 (%)",
+          "id": "iCam7GunDown:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 5
+          },
+          "help": "높이면 복귀 시 기준점 아래로 더 내려갈 수 있습니다. 0이면 막습니다. 기본값 0 %. [0-100]"
+        },
+        {
+          "type": "slider",
+          "text": "연사 종료 여진 (%)",
+          "id": "iCam7GunTail:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 연사를 멈춘 뒤 잔여 움직임이 커집니다. 기본값 120 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "조준 중 충격 감쇠 (%)",
+          "id": "iCam7GunADS:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 5
+          },
+          "help": "높이면 조준 중 사격 충격이 줄어듭니다. 기본값 45 %. [0-100]"
+        },
+        {
+          "type": "slider",
+          "text": "사격 중 관절 연동 (%)",
+          "id": "iCam7GunBone:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 5
+          },
+          "help": "24번 관절 반영 시 사격 중 남길 비율입니다. 수직 움직임은 제외합니다. 기본값 100 %. [0-100]"
+        },
+        {
+          "type": "slider",
+          "text": "재장전 카메라 반응 (%)",
+          "id": "iCam7GunReload:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "높이면 재장전 중 카메라 움직임이 커집니다. 기본값 200 %. [0-200]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset26",
+            "params": []
+          },
+          "help": "26 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "27. 무기별 사격 카메라",
+      "content": [
+        {
+          "type": "section",
+          "text": "무기 분류"
+        },
+        {
+          "type": "dropdown",
+          "text": "무기 종류 지정",
+          "id": "iCam7GunOverride:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "자동",
+              "권총",
+              "기관단총",
+              "돌격소총",
+              "산탄총",
+              "저격소총",
+              "기관총",
+              "중화기",
+              "전투소총",
+              "에너지 무기",
+              "대물소총",
+              "미니건"
+            ]
+          },
+          "help": "미인식 무기는 직접 지정하세요. 모든 무기에 적용되므로 교체 후 자동으로 돌리세요. 기본값 자동."
+        },
+        {
+          "type": "section",
+          "text": "종류별 사격 충격"
+        },
+        {
+          "type": "text",
+          "text": "대물소총은 저격소총, 미니건은 중화기 강도를 사용합니다."
+        },
+        {
+          "type": "slider",
+          "text": "미분류 무기 (%)",
+          "id": "iCam7GunGeneral:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 종류의 발사 충격만 조절합니다. 100은 프리셋 강도, 0은 꺼짐입니다. 기본값 130 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "권총 (%)",
+          "id": "iCam7GunPistol:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 종류의 발사 충격만 조절합니다. 100은 프리셋 강도, 0은 꺼짐입니다. 기본값 120 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "기관단총 (%)",
+          "id": "iCam7GunSMG:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 종류의 발사 충격만 조절합니다. 100은 프리셋 강도, 0은 꺼짐입니다. 기본값 125 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "돌격소총 (%)",
+          "id": "iCam7GunAssault:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 종류의 발사 충격만 조절합니다. 100은 프리셋 강도, 0은 꺼짐입니다. 기본값 140 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "산탄총 (%)",
+          "id": "iCam7GunShotgun:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 종류의 발사 충격만 조절합니다. 100은 프리셋 강도, 0은 꺼짐입니다. 기본값 200 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "저격소총 (%)",
+          "id": "iCam7GunSniper:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 종류의 발사 충격만 조절합니다. 100은 프리셋 강도, 0은 꺼짐입니다. 기본값 155 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "기관총 (%)",
+          "id": "iCam7GunMG:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 종류의 발사 충격만 조절합니다. 100은 프리셋 강도, 0은 꺼짐입니다. 기본값 130 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "중화기 (%)",
+          "id": "iCam7GunHeavy:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 종류의 발사 충격만 조절합니다. 100은 프리셋 강도, 0은 꺼짐입니다. 기본값 135 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "전투소총 (%)",
+          "id": "iCam7GunBattle:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 종류의 발사 충격만 조절합니다. 100은 프리셋 강도, 0은 꺼짐입니다. 기본값 160 %. [0-200]"
+        },
+        {
+          "type": "slider",
+          "text": "에너지 무기 (%)",
+          "id": "iCam7GunEnergy:WOF",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 200,
+            "step": 5
+          },
+          "help": "이 종류의 발사 충격만 조절합니다. 100은 프리셋 강도, 0은 꺼짐입니다. 기본값 80 %. [0-200]"
+        },
+        {
+          "type": "button",
+          "text": "이 페이지 초기화",
+          "action": {
+            "type": "CallGlobalFunction",
+            "script": "WOFSettings",
+            "function": "Reset27",
+            "params": []
+          },
+          "help": "27 페이지의 메뉴 값만 기본값으로 복원합니다."
+        }
+      ]
+    }
+  ]
+}

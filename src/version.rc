@@ -1,0 +1,22 @@
+#include <windows.h>
+1 VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_DLL
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "ProductName", "Wasteland Omnimovement Framework"
+   VALUE "FileDescription", "WOF 1.0.0"
+   VALUE "FileVersion", "1.0.0.1"
+   VALUE "ProductVersion", "1.0.0 E8.0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END
