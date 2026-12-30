@@ -1,13 +1,17 @@
+> Distribution is temporarily suspended pending permission clarification with the MWB author. Source code remains publicly available for transparency and technical review.
+>
+> MWB 제작자와의 허가 조건 확인을 위해 배포를 일시 중단했습니다. 투명성과 기술적 검토를 위해 소스코드는 공개 상태로 유지합니다.
+
 # Wasteland Omnimovement Framework
-[한국어 안내](README_KO.md) · [Download v1.0.0](https://github.com/sgim2890-creator/Wasteland-Omnimovement-Framework/releases/tag/v1.0.0) · [Installation](INSTALL.md) · [MCM](MCM_GUIDE.md)
+[한국어 안내](README_KO.md) · [MCM](MCM_GUIDE.md)
 
 **WOF by rtg** brings eight-direction sprinting, sliding and a responsive shoulder camera to third-person Fallout 4. Sprint sideways or backwards while looking ahead. Enter a slide, turn your view and aim, fire or reload while momentum carries you along the original heading.
 
-### Start playing
+### Existing installations
 
-1. Check [the supported builds](COMPATIBILITY.md). Use Steam Fallout 4 1.11.240.0, F4SE 0.7.9, Address Library and MCM. The full setup requires Modern Weapon Behavior 3.1.0 and ZK's Fluid Movement 1.4.0 with their prerequisites.
-2. Install **WOF-1.0.0-MO2.zip** in Mod Organizer 2. Follow [the local graph instructions](INSTALL.md) to build the required behavior overlay from your own installed files. Python 3.11+ is used for this step only. Never redistribute the output.
-3. Open WOF in MCM. **Author's Preset** is the starting point for new installs. Save existing settings before switching. [Share a JSON preset](PRESET_GUIDE.md) or load just one of nine categories.
+Installer downloads are temporarily unavailable. The following guidance is for existing installations.
+
+Open WOF in MCM. **Author's Preset** is the starting point for new installs. Save existing settings before switching. [Share a JSON preset](PRESET_GUIDE.md) or load just one of nine categories.
 
 ### What changes
 

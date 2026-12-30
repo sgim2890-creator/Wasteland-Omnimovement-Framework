@@ -1,13 +1,17 @@
+> Distribution is temporarily suspended pending permission clarification with the MWB author. Source code remains publicly available for transparency and technical review.
+>
+> MWB 제작자와의 허가 조건 확인을 위해 배포를 일시 중단했습니다. 투명성과 기술적 검토를 위해 소스코드는 공개 상태로 유지합니다.
+
 # Wasteland Omnimovement Framework
-[English](README.md) · [정식판 다운로드](https://github.com/sgim2890-creator/Wasteland-Omnimovement-Framework/releases/tag/v1.0.0) · [설치](INSTALL.md) · [MCM 설정 사전](MCM_REFERENCE_KO.md)
+[English](README.md) · [MCM 설정 사전](MCM_REFERENCE_KO.md)
 
 **rtg의 WOF**는 폴아웃 4의 3인칭 이동과 전투를 연결합니다. 전방을 바라본 채 측면이나 후방으로 질주하고, 원하는 방향으로 슬라이딩하면서 시선을 돌려 조준·사격·재장전할 수 있습니다.
 
-### 처음 시작하기
+### 기존 설치 사용자 안내
 
-1. Steam 1.11.240.0, F4SE 0.7.9, Address Library와 MCM을 준비하세요. 전체 동작에 필요한 Modern Weapon Behavior 3.1.0과 ZK's Fluid Movement 1.4.0 및 각각의 선행 모드는 [호환성](COMPATIBILITY.md)에서 확인하세요.
-2. MO2에서 WOF-1.0.0-MO2.zip을 설치하고 한국어 메뉴는 WOF-1.0.0-KO.zip을 그 위에 덮어 적용하세요. [설치 가이드](INSTALL.md)에 따라 개인 설치 파일로 로컬 그래프를 생성하세요. 이때만 Python 3.11 이상이 필요합니다.
-3. MCM 첫 화면에서 **제작자 설정**을 확인하세요. 새 설치의 기본값입니다. 기존 사용자는 빈 슬롯에 먼저 저장하세요. [프리셋 안내](PRESET_GUIDE.md)에 따라 JSON 하나로 직접 만든 설정을 공유하고 아홉 분야 중 원하는 부분만 적용할 수 있습니다.
+설치 파일 다운로드는 일시 중단되었습니다. 아래 내용은 기존 설치 사용자를 위한 안내입니다.
+
+MCM 첫 화면에서 **제작자 설정**을 확인하세요. 새 설치의 기본값입니다. 기존 사용자는 빈 슬롯에 먼저 저장하세요. [프리셋 안내](PRESET_GUIDE.md)에 따라 JSON 하나로 직접 만든 설정을 공유하고 아홉 분야 중 원하는 부분만 적용할 수 있습니다.
 
 ### 주요 기능
 
