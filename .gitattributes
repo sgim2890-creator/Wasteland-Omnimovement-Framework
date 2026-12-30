@@ -1,0 +1,3 @@
+config/WOF5Slide.json -text
+distribution/WOF-HF2.txt -text
+*.pex -text
